@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爆品罗盘 · 选品验证</title>
+<style>
+:root{color-scheme:light;--paper:#f5f6ef;--card:#fff;--ink:#182922;--muted:#4e655a;--line:#d7e2da;--green:#145843;--lime:#e6f69d;--warm:#fff5d6;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.65}button,input,select,textarea{font:inherit}a{color:var(--green);text-underline-offset:3px}.shell{max-width:1250px;margin:auto;padding:24px 36px 56px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:var(--lime);color:#183b2d;font-size:22px}.hero{background:#17392e;color:#fff;border-radius:24px;padding:33px 38px;margin:19px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(26px,4vw,44px);line-height:1.25;margin:0 0 8px;letter-spacing:-.035em}.hero p{color:#deeee3;margin:0}.hero button{flex:none}.workspace{display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);align-items:start;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2{margin:0 0 15px;font-size:21px}.panel h3{margin:0 0 9px;font-size:16px}.sub,.hint{color:var(--muted);font-size:13px}.sub{margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700}input,select,textarea{display:block;width:100%;color:var(--ink);background:#fcfdfb;border:1px solid #bdcfc3;border-radius:8px;padding:9px 10px;margin-top:4px;min-width:0}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #207f5c;outline-offset:2px}textarea{resize:vertical;min-height:65px}fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:11px 0 0}legend{font-size:14px;font-weight:800;padding-right:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}button{border:1px solid transparent;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:700;background:var(--green);color:white}button:hover{filter:brightness(.92)}button.secondary{background:#eff5ef;color:var(--green);border-color:#cdd9cf}.hero button{background:var(--lime);color:#17392e}button:disabled{opacity:.45;cursor:default}.status{min-height:1.4em;margin:8px 0 0;color:var(--muted);font-size:13px}.summary{background:#eefaed;border-radius:13px;padding:15px;margin-bottom:12px}.summary[data-tone=wait]{background:#f1f3ed}.summary[data-tone=risk]{background:var(--warm)}.summary strong{display:block;font-size:24px;line-height:1.3;margin-bottom:5px}.summary p{margin:0;color:#38564a;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{background:#f5f7f3;border-radius:9px;padding:9px}.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:17px;overflow-wrap:anywhere}.section{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.section ul{padding-left:19px;margin:5px 0;font-size:14px}.section li+li{margin-top:5px}.section p{margin:4px 0;font-size:14px}.link{display:block;margin:6px 0;font-size:14px}.hidden,[hidden]{display:none!important}
+@media(max-width:800px){.shell{padding:14px 14px 30px}.hero{padding:20px;align-items:flex-start;flex-direction:column}.workspace{grid-template-columns:1fr}.panel{padding:16px}}@media(max-width:365px){.fields,.stats{grid-template-columns:1fr}}
+:root{--paper:#f7f5ee;--ink:#1c3026;--muted:#506256;--line:#deded2;--green:#204f3e;--lime:#e7f391;--warm:#fbebcc}
+body{font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+.shell{max-width:1192px;padding-top:19px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:0 0 15px}
+.brand{letter-spacing:.01em;font-size:17px}.mark{width:35px;height:35px;color:#eef7d2;background:#204f3e}
+.nav{display:flex;gap:5px;padding:4px;border-radius:999px;background:#eeece2}
+.nav button{padding:6px 14px;border-radius:999px;background:transparent;color:#4a5c50;white-space:nowrap;font-size:13px}
+.nav button[aria-current=page]{background:#fff;color:#204f3e;box-shadow:0 1px 4px #283d2720}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:row;overflow:hidden;margin:23px 0 28px;min-height:222px;padding:30px 38px;background:#e9eddd;color:var(--ink);border:1px solid #dbe1cf;border-radius:21px}
+.hero-copy{position:relative;z-index:1}.hero h1{margin:0 0 12px;font-size:clamp(31px,5vw,57px);font-weight:900;letter-spacing:-.04em;text-wrap:balance}.hero p{color:#42564a;font-size:15px}.hero button{margin-top:17px;background:#204f3e;color:#fff}
+.compass{position:relative;display:grid;place-items:center;width:clamp(150px,26vw,263px);aspect-ratio:1;flex:none;margin:auto 18px auto 17px;border:1px solid #d8ef9945;border-radius:50%;background:radial-gradient(circle,#2b3e35,#152720 61%,#273b30 62%,#192a22 63%);box-shadow:0 0 75px #d7e98c18,inset 0 0 25px #09140b}
+.compass::before{content:"";position:absolute;inset:7px;border-radius:50%;background:repeating-conic-gradient(#e2efafaa 0deg 1deg,transparent 1deg 12deg);mask-image:radial-gradient(transparent 62%,#000 63% 69%,transparent 70%);animation:dial-turn 44s linear infinite}
+.compass::after{content:"N";position:absolute;top:18%;color:#eaf4b5;font:700 12px/1 system-ui;letter-spacing:.14em}
+.needle{display:block;width:47%;height:47%;background:conic-gradient(from 38deg,#ebfbaa 0 50%,#769d78 50%);clip-path:polygon(50% 0%,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0% 50%,39% 37%);transform:rotate(var(--heading,22deg));transition:transform 1.35s cubic-bezier(.16,.8,.2,1)}
+@keyframes dial-turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.compass::before{animation:none}.needle{transition:none}}
+.hero{background:radial-gradient(ellipse at 90% 14%,#385445,#1b3027 47%,#14241e 100%);color:#f9faec;border-color:#1b3027;min-height:278px;padding:30px 38px}
+.hero p{color:#d6e6cb}.hero button{background:#e2f39a;color:#173527}.hero-copy .spin{background:transparent;color:#eef6d0;border-color:#cfdfa870;margin-left:7px}.hero-copy .spin:hover{background:#d9ef9b19}
+.hero h1{max-width:680px;font-size:clamp(30px,5vw,61px);letter-spacing:-.045em;font-weight:800}.topbar{flex-wrap:wrap}.top-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.language{width:auto;margin:0;padding:5px 7px;font-size:13px}.card{transition:transform .2s,border-color .2s;box-shadow:0 7px 18px #3730190a}.card:hover{transform:translateY(-3px)}.card[data-highlighted]{border-color:#567849;box-shadow:0 0 0 2px #a5b68c}.spin-result{margin-top:9px!important;min-height:1.3em;font-size:13px!important}.hero-copy{min-width:0}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 1px 12px}.section-head h2,.work-head h1{margin:0;font-size:24px;letter-spacing:-.025em}.section-head p{margin:0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e1ded3;box-shadow:0 2px 6px #40361e08}
+.product-photo{height:196px;display:grid;place-items:center;background-color:var(--photo-base);overflow:hidden}
+.product-photo::before{content:"";width:min(100%,205px);height:100%;background-image:var(--catalog-image,none);background-position:var(--crop) 55%;background-repeat:no-repeat;background-size:300% auto;mask-image:linear-gradient(90deg,transparent,#000 16% 84%,transparent)}
+.product-photo[data-photo=bag]{--photo-base:#a2a68f;--crop:0%}
+.product-photo[data-photo=print]{--photo-base:#bfaad1;--crop:50%}
+.product-photo[data-photo=textile]{--photo-base:#c39273;--crop:100%}
+.card-body{padding:15px 16px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.card small{color:#4d634f;font-size:12px;line-height:1.4}.card h3{margin:4px 0 6px;font-size:18px;line-height:1.35}.card p{margin:0 0 12px;font-size:13px;color:#43564a}
+.card button{width:100%;margin-top:auto;display:flex;justify-content:space-between;text-align:left;background:#edf2e6;border-color:#dce6d6;color:#234e3d;padding:8px 11px;font-size:13px}
+.work-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:25px 0 14px}.work-head button{font-size:13px}.workspace{gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.market-results{display:grid;gap:12px;margin-top:15px}.market-result{border:1px solid var(--line);border-radius:12px;padding:13px}.market-result p{margin:4px 0;font-size:13px}.market-result b{color:var(--green)}.market-result h3{margin-bottom:3px}.market-input textarea{min-height:130px}.market-input label.inline{display:flex;align-items:center;gap:8px}.market-input label.inline input{width:auto;margin:0}.market-input .actions{margin-top:12px}
+.radar{display:grid;gap:14px;margin-bottom:20px}.radar .fields{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}.radar-card{border:1px solid var(--line);background:#fff;border-radius:15px;padding:17px;min-width:0}.radar-card h3,.radar-card p{margin:0}.radar-card h3{font-size:19px}.radar-card small{display:block;color:var(--muted);margin-bottom:4px}.radar-card dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.radar-card dt{font-size:12px;color:var(--muted)}.radar-card dd{margin:0;font-weight:750}.radar-card .radar-next{font-size:13px;padding:8px 10px;background:#eef3e7;border-radius:8px}.radar-card details{margin-top:10px;font-size:13px}.radar-card summary{cursor:pointer;color:var(--green);font-weight:700}.radar-chart{display:grid;gap:5px;margin:7px 0}.radar-point{display:grid;grid-template-columns:80px 1fr auto;gap:6px;align-items:center}.radar-point meter{width:100%;accent-color:var(--green)}.radar-tools{margin:0}.radar-tools textarea{min-height:95px}.radar-tools .actions{margin:8px 0}
+@media(max-width:590px){.topbar{align-items:start;flex-direction:column}.nav{max-width:100%;flex-wrap:wrap}}
+.step{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcf8}.step>summary{padding:9px 12px;font-size:13px;cursor:pointer;font-weight:750;color:#204f3e}.step fieldset{margin:0;padding:3px 12px 12px;border:0}.step .sub{margin-bottom:8px}.step .hint{margin:8px 0 0}.step legend{position:absolute;clip-path:inset(50%);white-space:nowrap}
+.panel{padding:18px;border-radius:15px}.panel h2{font-size:18px}.summary strong{font-size:20px}.summary p{font-size:13px}.result-list>summary{font-weight:750;cursor:pointer;color:#204f3e}.result-list>h3{margin-top:10px}
+@media(max-width:800px){.shell{padding-inline:16px}.compass{right:-80px;opacity:.27}.hero{min-height:182px;padding:22px}.cards{gap:9px}.card-body{padding:11px}.product-photo{height:148px}.product-photo::before{width:min(100%,155px)}.workspace{grid-template-columns:1fr}}
+@media(max-width:590px){.topbar{gap:6px}.brand{font-size:15px}.mark{width:29px;height:29px}.nav button{padding:5px 8px;font-size:12px}.section-head{align-items:start;flex-direction:column;gap:2px}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:minmax(114px,33%) 1fr}.product-photo{height:100%;min-height:143px}.hero p{font-size:13px}.card h3{font-size:16px}}
+.hero .compass{position:relative;right:auto;opacity:1}
+.shell{max-width:1510px}.discover-layout{display:grid;grid-template-columns:175px minmax(0,1fr) 196px;gap:14px;margin-top:18px}.discover-main{min-width:0}.discover-main .hero{margin-top:0}.rail{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;height:fit-content}.rail h2{font-size:15px;margin:0 0 8px}.rail button{margin:5px 0 0;font-size:13px;width:100%;text-align:left}.rail p,.rail li{font-size:13px;color:var(--muted);margin:5px 0}.rail ul{padding-left:16px;margin:5px 0}.lane{display:block;color:var(--green);font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}.lane:last-child{border:0}
+.signal-cards .card{min-width:0}.signal-cards .card-body{gap:5px}.signal-cards .card h3{margin:0}.signal-cards .card p{margin:0 0 3px}.signal-card-main{background:var(--signal-bg,#e7efde);padding:18px 14px;min-height:93px;display:flex;align-items:end}.signal-card-main strong{font-size:clamp(19px,3vw,31px);line-height:1.1;letter-spacing:-.035em}.signal-cards .card-actions{display:grid;width:100%;gap:5px;margin-top:auto;padding-top:9px}.signal-cards a{font-size:13px}.signal-period{display:block;color:var(--muted);font-size:12px}.empty-radar{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:15px;font-size:14px}
+.daily-dialog{width:min(510px,calc(100% - 32px));border:1px solid var(--line);border-radius:20px;padding:24px;color:var(--ink);background:#fff;box-shadow:0 20px 90px #10241655}.daily-dialog::backdrop{background:#10241685}.daily-dialog h2{margin:0 0 12px}.daily-dialog .card{border:0;box-shadow:none}.daily-dialog .card-body{padding-inline:0}.journeys{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.journeys button{font-size:13px}.daily-close{float:right;margin-left:10px}.signal-cards .card-actions{grid-template-columns:1fr 1fr;align-items:center}.signal-cards .card-actions button{font-size:12px;padding:6px}.signal-cards .card-actions a{font-size:12px}
+.live-lab{margin:0 0 22px;padding:18px;border:1px solid #d7dec8;border-radius:16px;background:#fff;box-shadow:0 6px 20px #25352908}.live-lab header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.live-lab h2{margin:0;font-size:21px}.live-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.live-controls select,.live-controls button{width:auto;margin-top:0}.live-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.live-stat{background:#eaf0df;border-radius:10px;padding:10px;min-width:0}.live-stat b{display:block;font-size:clamp(18px,2.5vw,26px);line-height:1.25}.live-stat span{font-size:12px}.attention-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;gap:4px;min-height:75px;margin:12px 0 4px}.attention-bar{min-height:4px;background:#5b8969;border-radius:4px 4px 0 0;transform-origin:bottom;animation:raise .7s ease both}.attention-bar:nth-child(n+8){background:#294e3c}.trial-steps{display:grid;gap:6px;list-style:none;padding:0;margin:8px 0}.trial-steps li{background:#edf2e7;border-radius:8px;padding:6px 8px;font-size:13px}.live-evidence{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.live-evidence a{padding-block:3px}.daily-dialog[open]{animation:lift .35s ease both}.signal-cards .card[data-highlighted]{animation:lift .35s ease both}@keyframes raise{from{transform:scaleY(.15);opacity:.5}to{transform:scaleY(1);opacity:1}}@keyframes lift{from{transform:translateY(10px);opacity:.65}to{transform:translateY(0);opacity:1}}@media(prefers-reduced-motion:reduce){.attention-bar,.daily-dialog[open],.signal-cards .card[data-highlighted]{animation:none}}@media(max-width:440px){.live-cards{grid-template-columns:1fr 1fr}.live-controls label{width:100%}.live-controls select{width:100%}}
+@media(max-width:1100px){.discover-layout{grid-template-columns:1fr 1fr}.discover-main{grid-column:1/-1;grid-row:1}.rail{height:100%}}
+@media(max-width:650px){.discover-layout{grid-template-columns:1fr}.discover-main{grid-column:auto}.signal-cards .card{display:flex}.signal-card-main{min-height:66px;padding:12px}.signal-cards .card-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.hero .compass{position:absolute;z-index:-1;right:-36px;top:18px;opacity:.38;margin:0}.hero{padding:22px;min-height:210px}.hero-copy{max-width:100%}}
+</style>
+<style>
+.discover-layout{display:block;max-width:1180px;margin:22px auto 0}.discover-main .hero{min-height:355px;padding:36px 54px;gap:18px;background:radial-gradient(ellipse at 78% 45%,#366547,#182d25 45%,#0b211b 85%);border-radius:26px}.discover-main .hero::after{opacity:.8}.hero h1{max-width:500px;margin:0;font-size:clamp(43px,6vw,79px);line-height:1.04}.hero-copy .spin{margin-top:18px;padding:11px 18px}.hero-copy #quickEstimate{background:#102c23;border-color:#78a486;color:#eff8e9;padding:10px 14px}.hero-copy .spin-result:empty{display:none}.hero .compass{cursor:pointer;position:relative;margin:auto;z-index:0;flex:none;right:auto;top:auto;opacity:1;isolation:isolate;width:clamp(180px,27vw,290px);border:1px solid #ddf7a3a0;aspect-ratio:1;transition:box-shadow .35s,transform .35s}.hero .compass:hover{box-shadow:0 0 0 12px #d7ff9630,0 0 80px #daff8b55;transform:scale(1.025)}.hero .compass:focus-visible{outline:2px solid #e5ff95;outline-offset:8px}
+.dial-sweep{position:absolute;inset:12px;border-radius:50%;background:conic-gradient(from 0deg,transparent 70%,#a8eb7b25 91%,#d8fb8db0 99%,transparent 100%);mask-image:radial-gradient(#000 65%,transparent 72%);animation:dial-turn 9s linear infinite;pointer-events:none}.hero .compass[data-spinning]{animation:dial-flash .9s ease both}.hero .compass[data-spinning] .dial-sweep{animation-duration:.42s}.hero .compass .needle{z-index:1}.hero .compass .needle:after{content:none}.home-toolbar{display:flex;align-items:end;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 14px}.home-toolbar h2{margin:0;font-size:22px}.home-toolbar label{display:flex;gap:7px;align-items:center}.home-toolbar select{width:auto;margin:0}.home-toolbar button{font-size:13px;padding:7px 11px}
+.signal-cards .signal-card-main{min-height:57px;padding:11px 14px}.signal-cards .card-body{padding:13px 14px;gap:5px}.signal-cards .card-actions{padding-top:3px}.home-secondary{margin-top:17px}.home-secondary>summary{font-weight:700;cursor:pointer}.home-secondary .live-lab{margin:12px 0 0;box-shadow:none}.home-footer{margin:16px 1px 6px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.home-footer a,.home-footer summary{font-size:12px;color:#52665a}.home-footer summary{cursor:pointer}.daily-dialog .trial-steps{margin:4px 0}
+@keyframes dial-flash{35%,66%{box-shadow:0 0 0 14px #d7ff9650,0 0 100px #d3f79480}}
+@media(max-width:720px){.discover-main .hero{min-height:0;flex-direction:column-reverse;align-items:stretch;padding:21px}.hero .compass{width:170px;margin:3px auto 0}.hero h1{font-size:clamp(36px,9vw,58px)}.home-toolbar{align-items:start}}
+@media(prefers-reduced-motion:reduce){.dial-sweep,.hero .compass[data-spinning]{animation:none}.hero .compass{transition:none}}
+</style>
+<style>
+.discover-layout{grid-template-columns:158px minmax(0,1fr) 161px}.discover-main .hero{min-height:320px;background:radial-gradient(ellipse at 75% 50%,#365347 0,#182c25 45%,#11231f 90%);border-color:#2c5140}
+.hero::before{position:absolute;inset:0;z-index:-2;content:"";background:repeating-linear-gradient(0deg,transparent 0 24px,#b2eab718 25px),repeating-linear-gradient(90deg,transparent 0 24px,#b2eab713 25px);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero::after{position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;background:linear-gradient(115deg,transparent 32%,#e3fa9320 51%,transparent 67%);animation:compass-sweep 8s ease-in-out infinite}
+.hero-copy h1{margin-bottom:9px}.hero-copy #custom{background:transparent;border-color:#c0e9af70;color:#f6fae6}.hero-copy .spin{background:#e3fa97;border-color:#e3fa97;color:#152f24;margin:0 5px 0 0}.hero-copy .spin:hover{background:#f2ffbd}.hero .compass{box-shadow:0 0 0 12px #d7ff9614,0 0 60px #daff8b34}.hero .compass::after{content:"N"}.hero-copy .spin-result{margin-top:12px!important}
+.quick-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.quick-results div{background:#eaf3e5;border-radius:11px;padding:9px 10px}.quick-results b{display:block;font-size:clamp(17px,3vw,25px);line-height:1.3}.quick-results small{font-size:12px}.quick-form .actions{margin-top:10px}.quick-form .fields{gap:8px}.daily-dialog{max-height:calc(100dvh - 40px);padding:18px}.daily-dialog .signal-card-main{min-height:55px;border-radius:12px;padding:11px}.daily-dialog .card-body{padding-block:9px}.daily-dialog .card-actions{padding-top:3px}.daily-dialog .card-actions a{font-size:13px}.trial-steps li{padding:4px 8px}.evidence-more{margin-top:12px}.evidence-more summary{font-weight:700;color:#254e3e;cursor:pointer}.signal-cards .signal-card-main{min-height:72px}.signal-cards .card{animation:lift .28s ease both}
+@keyframes compass-sweep{0%,20%{transform:translateX(-105%)}70%,100%{transform:translateX(105%)}}
+@media(prefers-reduced-motion:reduce){.hero::after,.signal-cards .card{animation:none}}
+@media(max-width:1100px){.discover-layout{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.discover-layout{grid-template-columns:1fr}.discover-main .hero{min-height:220px}.quick-form .fields{grid-template-columns:1fr}.daily-dialog .card-actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span>爆品罗盘</div>
+  <div class="top-controls"><nav class="nav" aria-label="选品工具">
+    <button id="discoverNav" type="button" aria-current="page" aria-controls="discover">发现选品</button>
+    <button id="evaluateNav" type="button" aria-controls="evaluate">评估商品</button>
+    <button id="marketNav" type="button" aria-controls="marketLab">跨区选品榜</button>
+  </nav><select id="language" class="language" aria-label="Language / Idioma / 语言"><option value="zh-CN">中文</option><option value="en">English</option><option value="es">Español</option></select></div>
+</div>
+<section id="discover" aria-labelledby="discoverTitle">
+<div class="discover-layout">
+<div class="discover-main">
+<header class="hero">
+  <div class="hero-copy"><h1 id="discoverTitle" tabindex="-1">转一下，找下一款。</h1><button id="spinCompass" class="spin" type="button">转动罗盘</button><button id="quickEstimate" type="button">快速估订单</button><p id="spinResult" class="spin-result" role="status"></p></div>
+  <button class="compass" id="visualSpin" type="button" aria-label="转动罗盘"><span class="dial-sweep" aria-hidden="true"></span><span class="needle" aria-hidden="true"></span></button>
+</header>
+<div class="home-toolbar"><h2>选品线索</h2><label>品类<select id="signalFilter"><option value="all">全部</option></select></label></div>
+<div id="signalCards" class="cards signal-cards"></div>
+<div class="actions"><button id="moreSignals" type="button" class="secondary">看全部</button><button id="shopEntry" type="button" class="secondary">分析店铺数据</button></div>
+<details class="home-secondary"><summary>联网趋势</summary>
+<section id="liveLab" class="live-lab" aria-labelledby="liveTitle">
+  <header><h2 id="liveTitle" tabindex="-1">联网趋势</h2><div class="live-controls"><label>公开主题<select id="liveTopic"></select></label><button id="loadAttention" type="button">立即刷新</button></div></header>
+  <p id="liveStatus" class="status" role="status"></p>
+  <div id="liveResult" hidden><div id="liveMetrics" class="live-cards"></div><p id="liveCycle" class="hint"></p><div id="liveChart" class="attention-chart" role="img"></div><p id="liveChartText" class="hint"></p></div>
+  <div class="live-evidence"><a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html" target="_blank" rel="noopener noreferrer">Wikimedia Analytics</a><a href="https://robjhyndman.com/papers/hksg.pdf" target="_blank" rel="noopener noreferrer">Hyndman et al. (2002)</a><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/J.1475-4932.2012.00809.X" target="_blank" rel="noopener noreferrer">Choi &amp; Varian (2012)</a></div>
+</section>
+</details>
+<dialog id="dailyDialog" class="daily-dialog" aria-labelledby="dailyTitle"><form method="dialog"><button class="secondary daily-close">关闭</button></form><h2 id="dailyTitle">今日推荐</h2><div id="dailyCard"></div></dialog>
+<dialog id="quickDialog" class="daily-dialog" aria-labelledby="quickTitle">
+  <form method="dialog"><button class="secondary daily-close">关闭</button></form>
+  <h2 id="quickTitle">快速估订单</h2>
+  <p id="quickItem" class="hint"></p>
+  <form id="quickForm" class="quick-form">
+    <div class="fields">
+      <label>过去访客<input name="visits" type="number" min="1" max="10000000" required></label>
+      <label>过去支付首单<input name="orders" type="number" min="0" max="10000000" required></label>
+      <label>预计访客<input name="future" type="number" min="1" max="10000000" required></label>
+    </div>
+    <div class="actions"><button type="submit">估算</button><button type="button" class="secondary" id="quickDemo">用模拟数据试算</button></div>
+  </form>
+  <p id="quickHint" class="hint" aria-live="polite"></p>
+  <div id="quickResults" class="quick-results" hidden></div>
+  <p id="quickNext" class="hint"></p>
+</dialog>
+</div>
+<div class="home-footer"><details><summary>我的关注</summary><ul id="signalWatch"></ul></details><a href="challenge.html">比赛作品说明</a></div>
+</div>
+</section>
+<section id="evaluate" aria-labelledby="evaluateTitle" hidden>
+<div class="work-head"><h1 id="evaluateTitle" tabindex="-1">评估商品</h1><button id="example" type="button" class="secondary">运行示例</button></div>
+<div class="workspace">
+  <form id="product" class="panel">
+    <h2>商品资料</h2>
+    <div class="fields">
+      <label class="full">商品名称<input name="name" required maxlength="80" placeholder="例如：扁平数码收纳包＋绕线扣"></label>
+      <label>采购方向<select name="category"><option value="bag">箱包 / 收纳</option><option value="textile">毛巾 / 纺织日用</option><option value="print">原创 3D 打印</option><option value="other">其他日用小商品</option></select></label>
+      <label>目标市场及渠道<input name="market" required maxlength="100" placeholder="例如：美国 / 待定平台"></label>
+      <label class="full">想验证的卖点<textarea name="difference" maxlength="300" placeholder="例如：线材固定在包内，打开后能直接拿取"></textarea></label>
+    </div>
+    <details class="step"><summary>市场证据</summary><fieldset><legend>市场证据</legend>
+      <p class="sub">填写同一款、同一渠道、同一时间段的数据。场景假设也可以填写。</p>
+      <div class="fields">
+        <label class="full">证据类型<select name="kind"><option value="scenario">假设情景</option><option value="observed">实测试卖数据</option></select></label>
+        <label>商品页访问量<input type="number" name="visits" min="0" max="100000000" step="1" placeholder="可留空"></label>
+        <label>支付订单数<input type="number" name="orders" min="0" max="100000000" step="1" placeholder="可留空"></label>
+        <label>同类到手价中位数（元）<input type="number" name="benchmark" min="0.01" max="1000000" step="0.01" placeholder="没有竞品明细时可手填"></label>
+        <label>差异验证<select name="feedback"><option value="none">尚未验证</option><option value="interview">访谈有人反馈需要</option><option value="paid">有人为这个卖点付费</option></select></label>
+        <label class="full">记录来源或日期<input name="source" maxlength="160" placeholder="实测时填写，如 12 月 5–7 日商品页后台"></label>
+      </div>
+    </fieldset></details>
+    <details class="step"><summary>同类商品 · 近 30 天</summary><fieldset><legend>同类商品 · 近 30 天</legend>
+      <p class="sub">尽量选同站点、同规格、同一 30 天窗口的 5–10 款。每行填一款，销量统一用件数，到手价统一换算为人民币。差评分号分隔。</p>
+      <div class="fields">
+        <label>竞品销量来源<select name="peerKind"><option value="observed">平台成交数据</option><option value="estimated">第三方估算</option><option value="demo">演示假设</option></select></label>
+        <label>统计截止日<input type="date" name="peerDate"></label>
+        <label class="full">来源名称或链接<input name="peerSource" maxlength="240" placeholder="例如：eBay Product Research / 美国站"></label>
+        <label class="full">竞品记录<textarea name="peers" rows="6" maxlength="8000" spellcheck="false" placeholder="商品名 | 近30天销量 | 到手价 | 差评（可选） | 卖点（可选）&#10;收纳包 A | 110 | 82 | 线材缠绕；拉链卡顿 | 薄型"></textarea></label>
+        <label class="full">首月能做到竞品中位销量的多少？（%）<input name="capture" maxlength="36" placeholder="可选：保守 / 中性 / 乐观，例如 10 / 25 / 50"></label>
+      </div>
+      <p class="hint">首月情景按你填的比例计算。销量拿不到就先留空，评论数和销量排名不能代填。</p>
+      <p class="hint">数据入口可参考 <a href="https://www.ebay.com/help/selling/selling-tools/product-research?id=4853" target="_blank" rel="noopener noreferrer">eBay Product Research</a> 或 <a href="https://sell.amazon.com/tools/product-opportunity-explorer" target="_blank" rel="noopener noreferrer">Amazon Product Opportunity Explorer</a>。只填口径一致的单款数据。</p>
+    </fieldset></details>
+    <details class="step"><summary>每单收益</summary><fieldset><legend>每单收益 · 统一换算为人民币</legend>
+      <p class="sub">顾客实付包含向顾客收取的运费。未知金额留空，报价确认是零再填 0。</p>
+      <div class="fields">
+        <label>顾客实付<input type="number" name="price" min="0.01" max="1000000" step="0.01"></label>
+        <label>拿货或制作成本<input type="number" name="unitCost" min="0" max="1000000" step="0.01"></label>
+        <label>包装、物流及履约<input type="number" name="shipping" min="0" max="1000000" step="0.01"></label>
+        <label>平台、支付及适用税费<input type="number" name="fees" min="0" max="1000000" step="0.01"></label>
+        <label>预估退款及损耗<input type="number" name="returns" min="0" max="1000000" step="0.01"></label>
+        <label>平均获客成本<input type="number" name="marketing" min="0" max="1000000" step="0.01" placeholder="可留空"></label>
+      </div>
+    </fieldset></details>
+    <details class="step"><summary>供应验证</summary><fieldset><legend>供应验证</legend>
+      <div class="fields">
+        <label>起订量（件）<input type="number" name="moq" min="1" max="1000000" step="1" placeholder="可留空"></label>
+        <label>补货时间（天）<input type="number" name="lead" min="0" max="10000" step="1" placeholder="可留空"></label>
+        <label class="full">样品及报价<select name="supplier"><option value="unknown">未确认</option><option value="quoted">已有报价，样品待验</option><option value="sample">已验样并确认报价</option></select></label>
+      </div>
+    </fieldset></details>
+    <div class="actions">
+      <button type="submit">评估这款商品</button><button type="reset" class="secondary">清空</button><button id="export" type="button" class="secondary" disabled>导出评估记录</button>
+    </div>
+    <p id="formStatus" class="status" role="status"></p>
+  </form>
+  <section class="panel" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" tabindex="-1">评估结果</h2>
+    <div id="summary" class="summary" data-tone="wait" aria-live="polite"><strong>等待商品资料</strong><p>可先运行收纳包示例，熟悉结果后再换成自己的报价和试卖数据。</p></div>
+    <div id="result" hidden>
+      <div class="stats">
+        <div class="stat"><span>访问到支付转化</span><b id="conversion"></b></div>
+        <div class="stat"><span>每单贡献 · 扣获客</span><b id="contribution"></b></div>
+        <div class="stat"><span>获客成本上限 / 单</span><b id="ceiling"></b></div>
+      </div>
+      <details class="section result-list" open><summary>为什么这么判断</summary><ul id="reasons"></ul></details>
+      <details class="section result-list" id="peerResult" hidden>
+        <summary>同类商品竞争力</summary>
+        <p id="peerSummary"></p>
+        <ul id="peerComparison"></ul>
+        <h3>建议优先改进</h3><ul id="peerAdvice"></ul>
+      </details>
+      <details class="section result-list"><summary>销量情景</summary><p id="projection"></p></details>
+      <details class="section result-list"><summary>采购渠道</summary><p id="sourceLead"></p><div id="sourceLinks"></div></details>
+      <details class="section result-list"><summary>下一轮怎么验证</summary><ul id="actions"></ul></details>
+    </div>
+  </section>
+</div>
+</section>
+<section id="marketLab" aria-labelledby="marketTitle" hidden>
+<div class="work-head"><h1 id="marketTitle" tabindex="-1">跨区选品榜</h1><button id="radarDemo" type="button" class="secondary">查看模拟榜</button></div>
+<section class="radar" aria-label="按日期查找跨区选品机会">
+  <div class="panel fields" id="radarFilters">
+    <label>截至日期<input id="radarDate" type="date"></label>
+    <label>源地区 → 目标地区<select id="radarRoute"></select></label>
+    <label>原市场平台<select id="radarPlatform"><option value="">全部平台</option></select></label>
+    <label>找品类或商品<input id="radarQuery" placeholder="例如 收纳、3D 打印"></label>
+    <label>目标地区预期访客<input id="radarVisitors" type="number" min="1" max="10000000" value="2000"></label>
+  </div>
+  <p id="radarStatus" class="status" role="status"></p>
+  <div id="radarGrid" class="radar-grid"></div>
+  <details class="panel radar-tools" id="storeImport">
+    <summary>导入自己的平台记录</summary>
+    <p class="hint">从后台或授权数据源整理成表格。可粘贴 TSV 或用竖线分隔。日期格式 YYYY-MM-DD。未知填「-」，每条记录用截至该日期的 30 天窗口。</p>
+    <label>选择 TSV / 文本文件<input id="radarFile" type="file" accept=".tsv,.txt,text/tab-separated-values,text/plain"></label>
+    <label>按一行一条记录导入<textarea id="radarInput" maxlength="500000" placeholder="日期 | 商品 | 品类 | 平台 | 地区 | 30天成交件数 | 商品页访客 | 支付首单 | 每单贡献（元） | 口径 | 来源&#10;2026-12-07 | 扁平收纳包 | 收纳 | 亚马逊 | 美国 | 120 | - | - | - | 实测 | 店铺后台"></textarea></label>
+    <p class="hint">口径填「实测」或「估算」。商品名须对应同一规格。贡献使用订单扣除变动成本后的金额。导入后仅存在这个浏览器里，可下载记录以便换设备。</p>
+    <div class="actions"><button id="radarImport" type="button">导入记录</button><button id="radarExport" type="button" class="secondary" disabled>下载记录</button><button id="radarActual" type="button" class="secondary">查看我的记录</button></div>
+    <p id="radarImportStatus" class="status" role="status"></p>
+  </details>
+  <details class="panel radar-tools" id="backtestPanel" hidden>
+    <summary>历史回测 · 验证预测误差</summary>
+    <p id="backtestSummary" class="hint"></p>
+    <div id="backtestScores" class="stats"></div>
+  </details>
+</section>
+<details class="panel radar-tools">
+<summary>商品试卖复盘 · 按版本录入访客、使用和订单</summary>
+<div class="work-head"><h2>试卖复盘</h2><button id="marketDemo" type="button" class="secondary">运行复盘模拟</button></div>
+<div class="workspace">
+  <form id="marketForm" class="panel market-input">
+    <h2>录入一款商品的各渠道记录</h2>
+    <div class="fields">
+      <label class="full">商品名称<input name="productName" required maxlength="80"></label>
+      <label>数据类型<select name="dataType"><option value="actual">自有实测</option><option value="simulated">模拟</option></select></label>
+      <label>目标支付首单（30 天）<input name="goal" type="number" min="1" max="1000000" value="100" required></label>
+      <label>预计 30 天商品页独立访客<input name="nextVisits" type="number" min="1" max="100000000" placeholder="每个渠道按同一流量情景试算"></label>
+      <label>统计周期或来源<input name="period" maxlength="120" placeholder="例如 12 月 1–7 日 / 店铺后台"></label>
+      <label class="full">渠道记录<textarea name="rows" maxlength="15000" required spellcheck="false" placeholder="平台 | 地区 | 版本 | 商品页访客 | 支付首单 | 回访中使用/回访 | 内容互动 | 退款首单 | 每单贡献&#10;抖音 | 中国 | V1 | 1000 | 35 | 18/25 | 300 | 2 | 12"></textarea></label>
+      <label class="full inline"><input name="matched" type="checkbox">版本试验使用同期、相近流量，且只改变一个关键变量</label>
+    </div>
+    <p class="hint">同平台同地区按版本先后录入。前五列必写，未知填「-」；后四列可省略。支付首单按独立访客最多计一单。每单贡献用人民币，扣除获客、履约和预估售后。</p>
+    <p class="hint">支持抖音、希音、亚马逊、小红书、淘宝、京东，也可输入其他平台。点赞和收藏合计只用于看内容互动。</p>
+    <div class="actions"><button type="submit">分析并生成复测建议</button><button id="marketExport" type="button" class="secondary" disabled>导出本轮</button></div>
+    <p id="marketStatus" class="status" role="status"></p>
+  </form>
+  <section class="panel" aria-labelledby="marketResultTitle">
+    <h2 id="marketResultTitle" tabindex="-1">每个平台下一步做什么</h2>
+    <div id="marketSummary" class="summary" data-tone="wait" aria-live="polite"><strong>等待数据</strong><p>可以先跑六平台模拟，看看相同商品在不同平台该怎么调整。</p></div>
+    <div id="marketResults" class="market-results"></div>
+  </section>
+</div>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+const form = document.querySelector('#product');
+const result = document.querySelector('#result');
+const summary = document.querySelector('#summary');
+const status = document.querySelector('#formStatus');
+const exportButton = document.querySelector('#export');
+const discover = document.querySelector('#discover');
+const evaluate = document.querySelector('#evaluate');
+const discoverNav = document.querySelector('#discoverNav');
+const evaluateNav = document.querySelector('#evaluateNav');
+const marketNav = document.querySelector('#marketNav');
+const channels = {
+  bag: {lead:'优先问保定白沟能否按现货拿样。搜索「白沟 数码收纳包 现货」，具体型号向档口核对。', links:[
+    ['白沟和道国际箱包交易中心 · 保定市政府介绍','https://baoding.gov.cn/content-401-537313.html'],
+    ['义乌购 · 白沟妙邦箱包商铺（收纳袋线索）','https://www.yiwugo.com/hu/784196/1.html']]},
+  textile: {lead:'从保定高阳纺织商贸城找毛巾和擦拭布供应。索取材质、克重、尺寸和同批色差样。',links:[
+    ['高阳纺织商贸城 · 保定市政府介绍','https://www.baoding.gov.cn/content-401-537260.html']]},
+  print: {lead:'搜索「所在城市＋FDM 3D 打印打样」，用自己的设计图分别询两家报价。问清材料、计价、失败重打和交付时间。',links:[]},
+  other: {lead:'先用「商品关键词＋河北＋现货／支持拿样」筛可核实商户，再比对小批拿货和补货条件。',links:[]}
+};
+const sample = {name:'扁平数码收纳包＋原创绕线扣',category:'bag',market:'美国 / 演示站点',difference:'打开包就能直接取线，减少线材缠绕。',kind:'scenario',visits:'300',orders:'9',benchmark:'',feedback:'interview',source:'演示数据，所有金额和销量均为假设',price:'92',unitCost:'19',shipping:'25',fees:'11',returns:'4',marketing:'14',moq:'10',lead:'7',supplier:'quoted',peerKind:'demo',peerDate:'',peerSource:'五款虚构竞品，非市场记录',capture:'10 / 25 / 50',peers:[
+  '基础薄款 | 110 | 82 | 线材缠绕；拉链卡顿 | 薄型轻便',
+  '双层收纳包 | 160 | 96 | 包太厚；线材缠绕 | 双层分区',
+  '简装拉链包 | 65 | 74 | 拉链卡顿',
+  '旅行隔层款 | 96 | 102 | 容量偏小；线材缠绕',
+  '短途基础款 | 80 | 88 | 线在包里乱；尺寸不合'
+].join('\n')};
+const improvements = [
+  ['理线与取用', /缠|绕线|理线|线.{0,5}乱|tangl|cable management/i, '在包内做可拆固定点或不同线径的扣位。用同一套线材对照普通款，记录取用时间和晃动后是否掉出。'],
+  ['拉链与耐用', /拉链|卡顿|开裂|破损|易断|zipper|broke/i, '改用顺滑的拉链或加固连接点。用同样装载重量做重复开合，对照卡顿和损伤。'],
+  ['尺寸与装载', /尺寸|太厚|容量|太大|太小|装不|不合|fit|bulky|size/i, '明确外尺寸和可装物品。先按典型物品实装，在主图展示带标尺的装载效果。'],
+  ['重量与携带', /太重|沉重|携带|heavy|weight/i, '优先减掉冗余材料。称量样品和完整包裹，再复算交付运费。'],
+  ['包装与说明', /包装|说明|看不懂|使用不便|packaging|instruction/i, '加一张图示说明。交给没见过样品的人试用，记录首次完成率。'],
+  ['配送等待', /运费|发货|到货|配送|delivery|shipping/i, '先对比含运费总价和承诺时效，再询小批现货与补货周期。']
+];
+let lastRecord;
+
+function showView(view) {
+  const pages = [
+    ['discover', discover, discoverNav, '#discoverTitle'],
+    ['evaluate', evaluate, evaluateNav, '#evaluateTitle'],
+    ['market', document.querySelector('#marketLab'), marketNav, '#marketTitle']
+  ];
+  for (const [key, section, navigation, title] of pages) {
+    section.hidden = key !== view;
+    if (key === view) {
+      navigation.setAttribute('aria-current', 'page');
+      document.querySelector(title).focus({preventScroll:true});
+    } else navigation.removeAttribute('aria-current');
+  }
+  window.scrollTo(0, 0);
+}
+
+function number(value) { return value === '' ? null : Number(value); }
+function money(value) { return value === null ? '待补' : '¥' + value.toFixed(2); }
+function median(values) {
+  const ordered = [...values].sort((left, right) => left - right);
+  const middle = Math.floor(ordered.length / 2);
+  return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
+}
+function parsePeers(record) {
+  const rows = record.peers.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const names = new Set();
+  const competitors = rows.map((line, index) => {
+    const columns = line.split(/[|｜]/).map(value => value.trim());
+    const [name, volume, rawPrice, complaints = '', sellingPoints = ''] = columns;
+    if (columns.length < 3 || columns.length > 5 || !name || !/^\d+$/.test(volume) ||
+        !/^\d+(?:\.\d{1,2})?$/.test(rawPrice) || Number(rawPrice) <= 0 || Number(rawPrice) > 1000000 ||
+        Number(volume) > 100000000) {
+      throw new Error('第 ' + (index + 1) + ' 行格式有误。每行用竖线分隔商品名、近30天销量、到手价，可再填写差评和卖点。');
+    }
+    const key = name.toLowerCase();
+    if (names.has(key)) throw new Error('竞品「' + name + '」重复，请只保留一行。');
+    names.add(key);
+    return {name, volume:Number(volume), price:Number(rawPrice), complaints, sellingPoints};
+  });
+  if (competitors.length && record.peerKind !== 'demo' && (!record.peerSource || !record.peerDate)) {
+    throw new Error('请填写竞品销量来源和统计截止日。');
+  }
+  if (record.capture && !competitors.length) throw new Error('先录入竞品，再填写首月销量情景比例。');
+  let capture = [];
+  if (record.capture) {
+    const parts = record.capture.split(/[/／]/).map(value => value.trim());
+    capture = parts.map(Number);
+    if (capture.length !== 3 || parts.some(value => !/^\d+(?:\.\d+)?$/.test(value)) ||
+        capture.some(value => value < 0 || value > 100) || capture[0] > capture[1] || capture[1] > capture[2]) {
+      throw new Error('首月比例请填三个从小到大的数，范围 0–100，例如 10 / 25 / 50。');
+    }
+  }
+  return {competitors, capture};
+}
+function comparePeers(record, peers, price, saleFloor) {
+  const {competitors, capture} = peers;
+  if (!competitors.length) return null;
+  const volume = median(competitors.map(item => item.volume));
+  const marketPrice = median(competitors.map(item => item.price));
+  const sales = competitors.reduce((sum, item) => sum + item.volume, 0);
+  const leading = [...competitors].sort((left, right) => right.volume - left.volume)[0];
+  const cheapest = [...competitors].sort((left, right) => left.price - right.price)[0];
+  const share = sales ? leading.volume / sales : null;
+  const premium = price === null ? null : (price - marketPrice) / marketPrice;
+  const active = competitors.filter(item => item.volume > 0).length;
+  const evidence = {observed:'按录入的平台成交',estimated:'按录入的第三方估算',demo:'按虚构样例'}[record.peerKind];
+  const summary = evidence + '，' + competitors.length + ' 款中有 ' + active + ' 款有销量，单款 30 天销量中位数 ' +
+    volume + ' 件，到手价中位数 ' + money(marketPrice) + '。';
+  const comparison = [];
+  const advice = [];
+  if (share !== null) comparison.push('样本销量第一的「' + leading.name + '」近 30 天售出 ' + leading.volume + ' 件，占样本销量 ' +
+    (share * 100).toFixed(1) + '%。比例只覆盖你录入的竞品。');
+  if (share !== null && leading.sellingPoints) comparison.push('头部款的已记录卖点：' + leading.sellingPoints + '。');
+  comparison.push('最低价对手「' + cheapest.name + '」为 ' + money(cheapest.price) + '，近 30 天售出 ' + cheapest.volume + ' 件。');
+  if (premium !== null) comparison.push(premium === 0 ? '你的到手价与竞品中位价相同。' :
+    '你的到手价比竞品中位价' + (premium > 0 ? '高 ' : '低 ') + Math.abs(premium * 100).toFixed(1) + '%。');
+  if (saleFloor !== null && saleFloor >= marketPrice) {
+    advice.push('按当前成本卖到竞品中位价，每单贡献将为 ' + money(marketPrice - saleFloor) + '。先询更低的拿货或履约成本，或实测买家是否愿为清晰卖点加价。');
+  } else if (premium >= 0.10) {
+    advice.push('你的标价高于同类中位价至少 10%。用相近流量对照普通款和改进款，核对溢价有没有带来更多每单贡献。');
+  }
+  const patterns = improvements.map(([label, pattern, action]) => ({
+    label, action, count:competitors.filter(item => pattern.test(item.complaints)).length
+  })).filter(item => item.count).sort((left, right) => right.count - left.count);
+  for (const item of patterns.slice(0, 3)) {
+    advice.push(item.label + '（' + item.count + ' 款竞品的录入差评提及）：' + item.action);
+  }
+  if (!patterns.length) advice.push('补充差评原文或常见问题，再判断买家在价差之外愿意为哪项改进买单。');
+  if (competitors.length < 5) advice.push('样本少于 5 款。补齐同规格商品，关注有销量和少销量的款。');
+  if (share !== null && share >= 0.60) advice.push('样本销量集中在头部一款。再找几款相近价位和店铺规模的商品核对需求。');
+  if (capture.length) comparison.push('按你设定的比例 ' + capture.join('% / ') + '%，首月销量情景为 ' +
+    capture.map(percent => Math.round(volume * percent / 100)).join(' / ') + ' 件。比例是假设，由试卖校正。');
+  return {summary, comparison, advice, active, peerKind:record.peerKind, peerCount:competitors.length, volume, marketPrice, share};
+}
+function orderProjection(visits, conversion, actual) {
+  if (conversion === null) return '填入访问量和支付订单数后，可估算接下来每 1,000 次同类访问的订单量。';
+  const projected = Math.round(1000 * conversion);
+  if (!actual) return '按设定转化率，每 1,000 次同类访问约有 ' + projected + ' 单。这是情景推算。';
+  const z = 1.96;
+  const scale = 1 + z ** 2 / visits;
+  const center = (conversion + z ** 2 / (2 * visits)) / scale;
+  const radius = z * Math.sqrt(conversion * (1 - conversion) / visits + z ** 2 / (4 * visits ** 2)) / scale;
+  const low = Math.max(0, Math.floor(1000 * (center - radius)));
+  const high = Math.min(1000, Math.ceil(1000 * (center + radius)));
+  return '按当前转化率，每 1,000 次同类访问约有 ' + projected + ' 单。按转化率的 95% Wilson 区间换算，约为 ' +
+    low + '–' + high + ' 单。区间只反映当前样本的不确定性，换渠道或价格后需重测。';
+}
+function list(id, lines) {
+  document.querySelector(id).replaceChildren(...lines.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+}
+
+function assess(record, peers) {
+  const {visits, orders, price, unitCost, shipping, fees, returns, marketing, moq, lead} =
+    Object.fromEntries(['visits','orders','price','unitCost','shipping','fees','returns','marketing','moq','lead']
+      .map(key => [key, number(record[key])]));
+  const conversion = visits > 0 && orders !== null ? orders / visits : null;
+  const ceiling = [price, unitCost, shipping, fees, returns].includes(null)
+    ? null : price - unitCost - shipping - fees - returns;
+  const contribution = ceiling === null || marketing === null ? null : ceiling - marketing;
+  const peerReport = comparePeers(record, peers, price, contribution === null ? null : price - contribution);
+  const benchmark = peerReport ? peerReport.marketPrice : number(record.benchmark);
+  const actual = record.kind === 'observed';
+  const reasons = [];
+  const actions = [];
+
+  if (record.difference) reasons.push('待验证的商品价值：' + record.difference);
+  if (conversion !== null) {
+    reasons.push((actual ? '记录的试卖样本' : '设定的情景') + '有 ' + visits + ' 次访问、' + orders + ' 笔支付。');
+    if (visits < 100 || orders < 5) actions.push('样本仍少。继续在同一市场和渠道记录访问、订单与退款。');
+  } else actions.push('补充同一时间段的商品页访问量与支付订单数。');
+  if (benchmark !== null && price !== null) {
+    const difference = (price - benchmark) / benchmark;
+    reasons.push(Math.abs(difference) < 0.0001 ? '本品到手价与录入的同类中位数相同。' :
+      '本品到手价较录入的同类中位数' + (difference > 0 ? '高 ' : '低 ') + Math.abs(difference * 100).toFixed(1) + '%。');
+    if (difference >= 0.10) actions.push('用相近流量对照普通款与差异款，核实买家是否愿意为卖点多付。');
+  } else actions.push('补录几款同渠道同规格商品的到手价，计算中位数。');
+  if (ceiling === null) actions.push('补齐报价、包装与运费、平台税费和退货损耗，再判断盈利空间。');
+  else if (ceiling <= 0) reasons.push('扣除已填变动成本后，获客前余额已不为正。');
+  else if (contribution !== null) reasons.push('扣除已填获客成本后，每单贡献为 ' + money(contribution) + '，固定支出需另计。');
+  else actions.push('补充实际获客成本，用来和单笔获客上限比较。');
+  if (record.feedback === 'paid') reasons.push('已记录有人为这个卖点付费，可继续验证能否重复。');
+  if (record.feedback === 'interview') reasons.push('访谈提供了需求线索，下一轮观察实际下单。');
+  if (record.supplier !== 'sample') actions.push('先验样品，再确认可补货的价格与时间。');
+  if (moq !== null || lead !== null) reasons.push('录入的采购条件：起订 ' + (moq ?? '待确认') + ' 件，补货 ' + (lead ?? '待确认') + ' 天。');
+  if (record.category === 'print' || /3D|打印|绕线扣/i.test(record.name + record.difference)) actions.push('打印件单独测尺寸、毛刺和重复使用，并把工时与失败件计入成本。');
+  if (!actions.length) actions.push('用相近展示和流量对照两次试卖，记录实际贡献、退货和补货结果。');
+
+  let verdict = '证据不足 · 先补资料';
+  let tone = 'wait';
+  if ((ceiling !== null && ceiling <= 0) || (contribution !== null && contribution <= 0)) {
+    verdict = '暂缓上新 · 先调整成本或售价';
+    tone = 'risk';
+  } else if (actual && contribution > 0 && visits >= 100 && orders >= 5 &&
+      record.feedback === 'paid' && record.supplier === 'sample') {
+    verdict = '可继续小批上新 · 复测表现';
+    tone = 'early';
+  } else if (actual && contribution > 0 && conversion !== null && orders > 0) {
+    verdict = '有初步信号 · 继续验证';
+    tone = 'early';
+  } else if (actual && visits >= 100 && orders === 0) {
+    verdict = '暂无成交信号 · 先核对流量与报价';
+    tone = 'risk';
+  } else if (peerReport && peerReport.peerKind === 'observed' && peerReport.peerCount >= 5 && peerReport.active === 0) {
+    verdict = '暂缓上新 · 同类样本暂无成交';
+    tone = 'risk';
+    actions.push('先检查关键词、规格和统计时间，再补一组同类样本。');
+  } else if (peerReport && peerReport.peerKind === 'observed' && peerReport.peerCount >= 5 &&
+      peerReport.active >= 3 && peerReport.volume > 0 && peerReport.share < 0.60 &&
+      contribution > 0 && record.supplier === 'sample') {
+    verdict = record.difference ? '建议小单上新 · 先验证差异款' : '建议小单上新 · 先验证转化';
+    tone = 'early';
+    reasons.push('样本中有多款成交，预计每单贡献为正，已验样。先用小单验证自己的流量、转化和退货。');
+  } else if (!actual && contribution > 0 && conversion !== null && orders > 0) {
+    verdict = '假设下可行 · 值得验证';
+    tone = 'early';
+  } else if (peerReport && peerReport.active > 0) {
+    verdict = '已有同类需求线索 · 先补齐上新条件';
+    actions.push('确认真实成交来源、全成本和样品，再决定是否小单试卖。');
+  }
+  const projection = orderProjection(visits, conversion, actual);
+  return {verdict, tone, conversion, contribution, ceiling, reasons, actions, projection, peerReport};
+}
+
+function render(record, report) {
+  const heading = document.createElement('strong');
+  heading.textContent = translate(report.verdict);
+  const detail = document.createElement('p');
+  detail.textContent = record.name + ' · ' + record.market + ' · ' +
+    (record.kind === 'observed' ? '按你录入的实测资料评估' : '按假设情景估算') +
+    '。这是试卖优先级判断，暂无经过校准的爆款概率。';
+  summary.replaceChildren(heading, detail);
+  summary.dataset.tone = report.tone;
+  document.querySelector('#conversion').textContent = report.conversion === null ? '待补' : (100 * report.conversion).toFixed(2) + '%';
+  document.querySelector('#contribution').textContent = money(report.contribution);
+  document.querySelector('#ceiling').textContent = report.ceiling === null ? '待补' : money(Math.max(0, report.ceiling));
+  list('#reasons', report.reasons.length ? report.reasons : ['当前只有商品描述，尚无足够证据支持优先试卖。']);
+  document.querySelector('#projection').textContent = report.projection;
+  document.querySelector('#peerResult').hidden = !report.peerReport;
+  if (report.peerReport) {
+    document.querySelector('#peerSummary').textContent = report.peerReport.summary;
+    list('#peerComparison', report.peerReport.comparison);
+    list('#peerAdvice', report.peerReport.advice);
+  }
+  list('#actions', report.actions);
+  const channel = channels[record.category];
+  document.querySelector('#sourceLead').textContent = channel.lead;
+  document.querySelector('#sourceLinks').replaceChildren(...channel.links.map(([label, url]) => {
+    const link = document.createElement('a');
+    link.className = 'link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    return link;
+  }));
+  result.hidden = false;
+}
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const record = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+  if (!record.name || !record.market) { status.textContent = '请填入商品名称和目标市场。'; return; }
+  if ((record.visits === '') !== (record.orders === '') || Number(record.orders) > Number(record.visits)) {
+    status.textContent = '访问量和订单数请同时填写，且订单不能超过访问量。';
+    return;
+  }
+  if (record.kind === 'observed' && record.visits !== '' && !record.source) {
+    status.textContent = '请给实测数据填写来源或日期。';
+    return;
+  }
+  let peers;
+  try {
+    peers = parsePeers(record);
+  } catch (error) {
+    status.textContent = error.message;
+    return;
+  }
+  const report = assess(record, peers);
+  render(record, report);
+  lastRecord = {generatedAt:new Date().toISOString(), product:record, competitors:peers.competitors, assessment:report, sources:channels[record.category]};
+  exportButton.disabled = false;
+  status.textContent = '评估已更新。需要留档时请导出记录。';
+  document.querySelector('#resultTitle').focus({preventScroll:true});
+  if (matchMedia('(max-width: 800px)').matches) document.querySelector('#resultTitle').scrollIntoView({block:'start'});
+});
+form.addEventListener('input', () => {
+  if (lastRecord) {
+    exportButton.disabled = true;
+    status.textContent = '资料已修改，请重新评估。';
+  }
+});
+form.addEventListener('invalid', event => {
+  const group = event.target.closest('details');
+  if (group) group.open = true;
+}, true);
+form.addEventListener('reset', () => {
+  lastRecord = undefined;
+  result.hidden = true;
+  summary.dataset.tone = 'wait';
+  summary.innerHTML = '<strong>等待商品资料</strong><p>填入商品资料后重新评估。</p>';
+  status.textContent = '';
+  exportButton.disabled = true;
+  for (const group of form.querySelectorAll('details')) group.open = false;
+});
+discoverNav.addEventListener('click', () => showView('discover'));
+evaluateNav.addEventListener('click', () => showView('evaluate'));
+marketNav.addEventListener('click', () => showView('market'));
+document.querySelector('#example').addEventListener('click', () => {
+  for (const [key, value] of Object.entries(sample)) form.elements.namedItem(key).value = value;
+  form.requestSubmit();
+  document.querySelector('#peerResult').open = true;
+});
+exportButton.addEventListener('click', () => {
+  if (!lastRecord || exportButton.disabled) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(lastRecord, null, 2)], {type:'application/json'}));
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = '爆品罗盘-评估记录.json';
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const marketForm = document.querySelector('#marketForm');
+const marketStatus = document.querySelector('#marketStatus');
+const marketExport = document.querySelector('#marketExport');
+const platformAdvice = {
+  '抖音':'用同价、同规格的两条短视频，对照商品页访问和首单。视频播放和互动单独记录。',
+  '希音':'先对照同站点的尺寸、材质和到手价。试卖记录齐全后，再核对运费、退货和补货条件。',
+  '亚马逊':'挑同规格和同站点的竞品，先看近期评论的共性问题。改一项主图或规格表达，记录商品页首单。',
+  '小红书':'先找笔记里反复出现的使用需求。用真实使用画面验证，再看商品页访问和支付首单。',
+  '淘宝':'用同类搜索词检查主图与规格信息。先改善一项卖点表达，再测商品页转化。',
+  '京东':'先排查规格、质感和发货承诺。比较两个版本的首单与退款表现。'
+};
+const practiceRows = [
+  '抖音 | 中国 | V1 | 1000 | 20 | 8/12 | 800 | 2 | 9',
+  '抖音 | 中国 | V2 | 1000 | 46 | 24/30 | 920 | 3 | 10',
+  '希音 | 美国 | V1 | 600 | 15 | - | - | 2 | 4',
+  '亚马逊 | 美国 | V1 | 800 | 32 | 4/13 | - | 6 | 11',
+  '小红书 | 中国 | V1 | - | - | - | 4200 | - | -',
+  '淘宝 | 中国 | V1 | 550 | 22 | 8/14 | - | 3 | -3',
+  '京东 | 中国 | V1 | 260 | 0 | - | - | 0 | 6'
+];
+let marketRecord;
+
+function readCount(value) {
+  if (!value || /^[-—]$/.test(value)) return null;
+  if (!/^\d+$/.test(value) || Number(value) > 100000000) throw new Error('数量须为非负整数。');
+  return Number(value);
+}
+
+function parseMarketRows(value) {
+  const keys = new Set();
+  const lines = value.split(/\r?\n/).filter(line => line.trim());
+  if (!lines.length) throw new Error('请填至少一行渠道记录。');
+  return lines.map((line, index) => {
+    try {
+      const parts = line.split(/[|｜]/).map(part => part.trim());
+      const [platform, region, version, visitorText, paidText, useText, interactionText, refundText, marginText] = parts;
+      if (parts.length < 5 || parts.length > 9 || !platform || !region || !version) {
+        throw new Error('至少填写平台、地区、版本、商品页访客、支付首单。');
+      }
+      const key = JSON.stringify([platform, region, version]);
+      if (keys.has(key)) throw new Error('同一平台、地区、版本重复。');
+      keys.add(key);
+      const [visitors, paid, interactions, refunded] = [visitorText, paidText, interactionText, refundText].map(readCount);
+      let used = null, surveyed = null;
+      if (useText && !/^[-—]$/.test(useText)) {
+        const match = /^(\d+)\s*[/／]\s*(\d+)$/.exec(useText);
+        if (!match) throw new Error('使用情况请填如 18/25。');
+        used = readCount(match[1]);
+        surveyed = readCount(match[2]);
+        if (!surveyed || used > surveyed || (paid !== null && surveyed > paid)) throw new Error('使用人数、回访人数或首单数不匹配。');
+      }
+      if ((paid !== null && visitors !== null && paid > visitors) || (refunded !== null && (paid === null || refunded > paid))) {
+        throw new Error('首单不能超过访客，退款须有首单数且不能超过首单。');
+      }
+      let margin = null;
+      if (marginText && !/^[-—]$/.test(marginText)) {
+        if (!/^-?\d+(?:\.\d{1,2})?$/.test(marginText) || Math.abs(Number(marginText)) > 1000000) throw new Error('每单贡献请填写金额或「-」。');
+        margin = Number(marginText);
+      }
+      return {platform, region, version, visitors, paid, used, surveyed, interactions, refunded, margin};
+    } catch (error) { throw new Error('第 ' + (index + 1) + ' 行：' + error.message); }
+  });
+}
+
+function conversionRange(visitors, paid) {
+  if (!visitors || paid === null) return null;
+  const rate = paid / visitors;
+  const z = 1.96, adjust = z ** 2 / visitors, scale = 1 + adjust;
+  const center = (rate + adjust / 2) / scale;
+  const radius = z * Math.sqrt(rate * (1 - rate) / visitors + adjust / (4 * visitors)) / scale;
+  return {rate, low:Math.max(0, center - radius), high:Math.min(1, center + radius)};
+}
+
+function marketResults(rows, goal, nextVisits, matched) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = JSON.stringify([row.platform, row.region]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({...row, conversion:conversionRange(row.visitors, row.paid)});
+  }
+  return [...groups.values()].map(versions => {
+    const [first] = versions;
+    const last = versions[versions.length - 1];
+    const {conversion, visitors, paid, margin, used, surveyed, refunded} = last;
+    const projected = conversion && nextVisits ? Math.round(conversion.rate * nextVisits) : null;
+    const needed = conversion?.rate ? Math.ceil(goal / conversion.rate) : null;
+    const range = projected === null ? null :
+      [Math.floor(conversion.low * nextVisits), Math.ceil(conversion.high * nextVisits)];
+    const actions = [];
+    let decision = '继续小单复测';
+    if (margin !== null && margin <= 0) {
+      decision = '暂缓放量';
+      actions.push('每单贡献非正。先拆出获客、运费和退货成本，调整一项后重新核算。');
+    } else if (!conversion || visitors < 100) {
+      decision = '先补成交证据';
+      actions.push('先拿到同范围的商品页访客和支付首单，再做销量试算。');
+    } else if (paid < 5) {
+      decision = '先验证转化';
+      actions.push('首单很少。先查流量是否对口、到手价是否合理，改一项后再小样复测。');
+    } else if (projected !== null && projected < goal) {
+      actions.push('按当前转化还差约 ' + (goal - projected) + ' 单。先用相近流量测一项改动，目标是提高首单转化或降低每单获客成本。');
+    }
+    if (surveyed !== null && surveyed >= 10 && used / surveyed < 0.5) {
+      actions.push('回访样本中不到一半确认使用。先复现使用障碍，查看尺寸、装载或操作步骤，再做下一版。');
+    }
+    if (refunded !== null && paid > 0 && refunded >= 3) actions.push('按退款原因分组，先处理出现最多的问题，再判断是否扩大试卖。');
+    if (margin === null) actions.push('补齐每单贡献，再决定是否扩大试卖。');
+    actions.push(Object.prototype.hasOwnProperty.call(platformAdvice, last.platform) ? platformAdvice[last.platform] :
+      '下一轮只改一个卖点，用相近流量比较首单、退款和每单贡献。');
+    let comparison = '';
+    if (versions.length > 1) {
+      comparison = '请按版本先后录入。只有勾选口径可比，才判断首版与末版的变化。';
+      if (matched && first.conversion && conversion) {
+        const difference = (conversion.rate - first.conversion.rate) * 100;
+        const clear = first.conversion.high < conversion.low || conversion.high < first.conversion.low;
+        comparison = first.version + ' → ' + last.version + ' 的转化差 ' + (difference > 0 ? '+' : '') + difference.toFixed(2) +
+          ' 个百分点。' + (clear ? '区间未重叠，有方向性信号，下一轮复验。' : '区间重叠，证据还不足，继续收样。');
+      }
+    }
+    return {versions, last, decision, projected, needed, range, comparison, actions};
+  });
+}
+
+function drawMarket(input, groups) {
+  const overview = document.querySelector('#marketSummary');
+  const title = document.createElement('strong');
+  title.textContent = input.productName + ' · ' + (input.dataType === 'simulated' ? '模拟结果' : '实测记录分析');
+  const note = document.createElement('p');
+  note.textContent = '目标为每渠道 30 天 ' + input.goal + ' 笔支付首单。按最后录入版本给建议，预测以同类流量为前提。';
+  overview.replaceChildren(title, note);
+  const results = document.querySelector('#marketResults');
+  results.replaceChildren(...groups.map(group => {
+    const {last, decision, projected, needed, range, comparison, actions} = group;
+    const card = document.createElement('article');
+    card.className = 'market-result';
+    const add = (tag, value) => {
+      const element = document.createElement(tag);
+      element.textContent = value;
+      card.append(element);
+    };
+    add('h3', translate(last.platform) + ' · ' + translate(last.region) + ' · ' + last.version);
+    add('b', translate(decision));
+    add('p', last.conversion ? '首单转化 ' + (last.conversion.rate * 100).toFixed(2) + '%（' + last.paid + '/' + last.visitors + '）' :
+      '缺少可配对的商品页转化数据。');
+    if (projected !== null) add('p', '30 天约 ' + projected + ' 单，转化样本区间换算约 ' + range.join('–') + ' 单。');
+    if (needed !== null) add('p', '按当前转化达到目标约需 ' + needed.toLocaleString('zh-CN') + ' 位商品页访客。');
+    if (comparison) add('p', comparison);
+    if (last.surveyed !== null) add('p', '回访中确认使用 ' + last.used + '/' + last.surveyed + '。');
+    if (last.interactions !== null) add('p', '内容互动 ' + last.interactions + ' 次，单独记录。');
+    if (last.margin !== null) add('p', '每单贡献 ' + money(last.margin) + '。');
+    for (const action of actions) add('p', '• ' + action);
+    return card;
+  }));
+}
+
+marketForm.addEventListener('submit', event => {
+  event.preventDefault();
+  marketExport.disabled = true;
+  const input = Object.fromEntries(new FormData(marketForm));
+  try {
+    input.productName = input.productName.trim();
+    input.period = input.period.trim();
+    if (!input.productName || (input.dataType === 'actual' && !input.period)) throw new Error('请输入商品名称。实测还需填写统计周期或来源。');
+    const rows = parseMarketRows(input.rows);
+    const groups = marketResults(rows, Number(input.goal), number(input.nextVisits), input.matched === 'on');
+    drawMarket(input, groups);
+    marketRecord = {recordedAt:new Date().toISOString(), input, groups};
+    marketStatus.textContent = '已分析 ' + rows.length + ' 条记录。试卖后可更新数据，再导出一轮。';
+    marketExport.disabled = false;
+    document.querySelector('#marketResultTitle').focus();
+  } catch (error) {
+    marketStatus.textContent = error.message;
+  }
+});
+marketForm.addEventListener('input', () => {
+  if (!marketRecord) return;
+  marketExport.disabled = true;
+  marketStatus.textContent = '数据已修改，请重新分析。';
+});
+document.querySelector('#marketDemo').addEventListener('click', () => {
+  const values = {productName:'扁平数码收纳包＋绕线扣',dataType:'simulated',goal:'100',nextVisits:'2000',period:'虚构同期试卖',rows:practiceRows.join('\n')};
+  for (const [name, value] of Object.entries(values)) marketForm.elements.namedItem(name).value = value;
+  marketForm.elements.namedItem('matched').checked = true;
+  marketForm.requestSubmit();
+});
+marketExport.addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(marketRecord, null, 2)], {type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '爆品罗盘-多平台复测.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const radarIds = ['Date','Route','Platform','Query','Visitors','Status','Grid','Input','File','Import','ImportStatus','Export','Actual','Demo'];
+const radar = Object.fromEntries(radarIds.map(id => [id, document.querySelector('#radar' + id)]));
+const marketplaces = ['抖音','希音','亚马逊','小红书','淘宝','京东','eBay','Etsy','Temu','速卖通','Shopee','Lazada','TikTok Shop','Walmart Marketplace','Mercado Libre','乐天','Coupang','拼多多','快手'];
+const radarKey = 'baopin-compass-market-snapshots-v1';
+const demoSnapshots = [
+  '2026-11-30|扁平数码收纳包|收纳|亚马逊|美国|140|-|-|-|模拟|虚构样本',
+  '2026-12-07|扁平数码收纳包|收纳|亚马逊|美国|210|-|-|-|模拟|虚构样本',
+  '2026-12-07|扁平数码收纳包|收纳|Shopee|新加坡|-|500|19|12|模拟|虚构小单',
+  '2026-12-07|扁平数码收纳包|收纳|希音|英国|-|400|10|-|模拟|虚构小单',
+  '2026-11-30|可拆式绕线扣|3D 打印|Etsy|美国|90|-|-|-|模拟|虚构样本',
+  '2026-12-07|可拆式绕线扣|3D 打印|Etsy|美国|156|-|-|-|模拟|虚构样本',
+  '2026-12-07|可拆式绕线扣|3D 打印|TikTok Shop|新加坡|-|-|-|-|模拟|虚构线索',
+  '2026-11-30|便携双面擦拭布|纺织日用|Walmart Marketplace|美国|110|-|-|-|模拟|虚构样本',
+  '2026-12-07|便携双面擦拭布|纺织日用|Walmart Marketplace|美国|128|-|-|-|模拟|虚构样本',
+  '2026-12-07|便携双面擦拭布|纺织日用|Lazada|新加坡|-|340|20|-2|模拟|虚构小单',
+  '2026-12-07|薄型旅行整理袋|收纳|eBay|美国|73|-|-|-|模拟|虚构样本',
+  '2026-12-07|薄型旅行整理袋|收纳|速卖通|英国|-|220|5|4|模拟|虚构小单'
+].join('\n');
+let savedSnapshots = [];
+let boardMode = 'demo';
+
+function parseSnapshots(text, allowDemo = false) {
+  return text.split(/\r?\n/).filter(line => line.trim()).map((line, index) => {
+    try {
+      const cells = line.split(line.includes('\t') ? '\t' : /[|｜]/).map(value => value.trim());
+      const [date, name, category, platform, region, soldText, visitsText, paidText, marginText, rawKind, source] = cells;
+      const kindAliases = new Map([['measured','实测'],['estimated','估算'],['medido','实测'],['estimado','估算']]);
+      const kind = kindAliases.get(rawKind?.toLowerCase()) || rawKind;
+      if (cells.length !== 11 || !date || !name || !category || !platform || !region || !source) throw new Error('需填 11 列，包含来源。');
+      const actualDate = new Date(date + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(+actualDate) || actualDate.toISOString().slice(0,10) !== date) throw new Error('日期无效。');
+      if (!['实测','估算', ...(allowDemo ? ['模拟'] : [])].includes(kind)) throw new Error('口径须为实测或估算。');
+      const [sold, visits, paid] = [soldText, visitsText, paidText].map(readCount);
+      if (paid !== null && (visits === null || paid > visits)) throw new Error('支付首单须有访客数据，且不能超过访客。');
+      if (marginText && marginText !== '-' && !/^-?\d{1,7}(?:\.\d{1,2})?$/.test(marginText)) throw new Error('每单贡献请输入金额或「-」。');
+      return {date,name,category,platform,region,sold,visits,paid,margin:marginText && marginText !== '-' ? Number(marginText) : null,kind,source};
+    } catch (error) { throw new Error('第 ' + (index + 1) + ' 行：' + error.message); }
+  });
+}
+const demoRadar = parseSnapshots(demoSnapshots, true);
+const snapshotFields = ['date','name','category','platform','region','sold','visits','paid','margin','kind','source'];
+function snapshotText(rows) {
+  return rows.map(row => snapshotFields.map(key => row[key] ?? '-').join('\t')).join('\n');
+}
+function backtestOrders(rows, asOf) {
+  const series = new Map();
+  for (const row of rows) {
+    if (row.kind !== '实测' || row.sold === null || row.date > asOf) continue;
+    const key = JSON.stringify([row.name,row.category,row.platform,row.region]);
+    if (!series.has(key)) series.set(key,new Map());
+    series.get(key).set(Date.parse(row.date),row.sold);
+  }
+  const offset = 30 * 86400000;
+  let count = 0, naiveError = 0, trendError = 0;
+  for (const points of series.values()) {
+    for (const [date,actual] of points) {
+      const previous = points.get(date-offset);
+      const earlier = points.get(date-2*offset);
+      if (previous === undefined || earlier === undefined) continue;
+      const forecast = Math.max(0,Math.round(previous + (previous - earlier) * .5));
+      count++;
+      naiveError += Math.abs(previous-actual);
+      trendError += Math.abs(forecast-actual);
+    }
+  }
+  return {count,naiveMAE:count ? naiveError/count : null,trendMAE:count ? trendError/count : null};
+}
+
+function renderBacktest() {
+  const panel = document.querySelector('#backtestPanel');
+  panel.hidden = boardMode !== 'actual';
+  if (panel.hidden) return;
+  const report = backtestOrders(savedSnapshots,radar.Date.value);
+  document.querySelector('#backtestSummary').textContent = report.count ? localText(
+    '按时间用前两期预测下一期，只对照同商品同站点的实测结果。MAE 越低，历史平均误差越小。',
+    'Tests use two earlier periods and later measurements for the same product and market. Lower MAE means lower average error.',
+    'La prueba usa dos periodos previos y el dato posterior del mismo producto y mercado. Un MAE menor indica menor error.') :
+    localText('至少需要同商品、同站点的三条实测成交记录，日期相隔 30 天。没有回测样本时不展示误差。',
+      'Add three measured sales records for the same product and market, each 30 days apart.',
+      'Añade tres registros medidos del mismo producto y mercado, con fechas separadas por 30 días.');
+  const scores = document.querySelector('#backtestScores');
+  scores.replaceChildren();
+  if (!report.count) return;
+  const stats = [
+    [localText('回测样本','Test cases','Casos de prueba'),String(report.count)],
+    [localText('沿用上期 · MAE','Last period · MAE','Periodo anterior · MAE'),report.naiveMAE.toFixed(1)],
+    [localText('温和趋势 · MAE','Damped trend · MAE','Tendencia moderada · MAE'),report.trendMAE.toFixed(1)]
+  ];
+  for (const [label,metric] of stats) {
+    const tile = radarElement('div',null,'stat');
+    tile.append(radarElement('span',label),radarElement('b',metric)); scores.append(tile);
+  }
+}
+try { savedSnapshots = parseSnapshots(localStorage.getItem(radarKey) || ''); }
+catch { radar.ImportStatus.textContent = '浏览器历史未载入，可导入备份。'; }
+if (savedSnapshots.length) boardMode = 'actual';
+
+function marketOpportunities(rows, {date, origin, destination, platform, query, expected}) {
+  const visible = rows.filter(row => row.date <= date);
+  const cutoff = Date.parse(date);
+  const fresh = row => cutoff - Date.parse(row.date) <= 30 * 86400000;
+  const sourceRows = new Map();
+  const targetRows = new Map();
+  const sorted = [...visible].sort((a,b) => b.date.localeCompare(a.date));
+  for (const row of sorted) {
+    if (!fresh(row)) continue;
+    const key = JSON.stringify([row.name,row.category,row.platform]);
+    if (row.region === origin && (!platform || row.platform === platform) && !sourceRows.has(key)) sourceRows.set(key,row);
+    if (row.region === destination && !targetRows.has(key)) targetRows.set(key,row);
+  }
+  return [...sourceRows.values()].filter(row => row.sold !== null &&
+    (row.name + ' ' + row.category + ' ' + translate(row.name) + ' ' + translate(row.category)).toLowerCase().includes(query.toLowerCase())).map(source => {
+    const alternatives = [...targetRows.values()].filter(row => row.name === source.name && row.category === source.category);
+    const affordableTest = alternatives.filter(row => row.kind !== '估算' && row.margin > 0 && row.visits >= 100 && row.paid >= 5);
+    const hasPositiveMargin = alternatives.filter(row => row.margin > 0);
+    const targets = affordableTest.length ? affordableTest : hasPositiveMargin.length ? hasPositiveMargin : alternatives;
+    const target = targets[0];
+    const conversion = target && target.kind !== '估算' ? conversionRange(target.visits,target.paid) : null;
+    const forecast = conversion && expected ? [Math.round(conversion.rate*expected),Math.floor(conversion.low*expected),Math.ceil(conversion.high*expected)] : null;
+    const history = sorted.filter(row => row.name === source.name && row.category === source.category && row.region === origin &&
+      row.platform === source.platform && row.kind === source.kind && row.sold !== null).slice(0,5).reverse();
+    let next = '补目标市场证据';
+    let advice = '先查目标站同规格商品、到手价和差评，再用同款素材做小样验证。';
+    let priority = 1;
+    if (source.sold === 0) {
+      next = '先核对源市场需求';
+      advice = '源市场本期记录为零。先复核记录和规格，再考虑跨区试卖。';
+      priority = 0;
+    } else if (target && target.margin !== null && target.margin <= 0) {
+      next = '暂缓试卖';
+      advice = '目标地区每单贡献非正。先复核进货、运费、平台费和退款成本。';
+      priority = 0;
+    } else if (affordableTest.length) {
+      next = '值得做小单复测';
+      advice = '在目标站用同价、同规格复测。只改一个卖点，跟踪首单、退款与每单贡献。';
+      priority = 2;
+    } else if (conversion && target.visits >= 100 && target.paid < 5) {
+      next = '先改善目标地区转化';
+      advice = '先查商品页流量和到手价。根据同款差评改一项，再测首单表现。';
+    }
+    return {source,target,forecast,history,next,advice,priority};
+  }).sort((a,b) => b.priority-a.priority || (a.source.kind === b.source.kind ? 0 : a.source.kind === '估算' ? 1 : -1) || b.source.sold-a.source.sold);
+}
+
+function radarElement(tag, content, className) {
+  const element = document.createElement(tag);
+  if (content) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+function fillRadarSelect(select, entries) {
+  const selected = select.value;
+  select.replaceChildren(...entries.map(([value,label]) => new Option(label,value)));
+  if (entries.some(([value]) => value === selected)) select.value = selected;
+}
+function refreshRadar() {
+  const rows = boardMode === 'demo' ? demoRadar : savedSnapshots;
+  const regions = [...new Set(rows.map(row => row.region))];
+  const routes = regions.flatMap(origin => regions.filter(destination => destination !== origin)
+    .map(destination => [JSON.stringify([origin,destination]),translate(origin) + ' → ' + translate(destination)]));
+  fillRadarSelect(radar.Route,routes);
+  fillRadarSelect(radar.Platform,[['',translate('全部平台')],...[...new Set([...marketplaces,...rows.map(row=>row.platform)])].map(value=>[value,translate(value)])]);
+  if (!radar.Date.value) radar.Date.value = [...rows].sort((a,b)=>b.date.localeCompare(a.date))[0]?.date || '';
+  const route = radar.Route.value;
+  const [origin,destination] = route ? JSON.parse(route) : [regions[0],''];
+  const expected = radar.Visitors.validity.valid ? number(radar.Visitors.value) : null;
+  const opportunities = marketOpportunities(rows,{date:radar.Date.value,origin,destination,platform:radar.Platform.value,query:radar.Query.value.trim(),expected});
+  radar.Status.textContent = (boardMode === 'demo' ? localText('模拟榜 · 虚构销量','Demo · Fictional sales','Demo · Ventas ficticias') :
+    localText('我的记录','My records','Mis registros') + ' · ' + rows.length) +
+    (opportunities.length ? ' · ' + opportunities.length + localText(' 个匹配商品',' matching products',' productos coincidentes') :
+      localText(' · 无匹配，请换日期或导入记录。',' · No matches. Change the date or import records.',' · Sin resultados. Cambia la fecha o importa registros.'));
+  radar.Grid.replaceChildren(...opportunities.map(item => {
+    const {source,target,forecast,history,next,advice} = item;
+    const card = radarElement('article',null,'radar-card');
+    card.append(radarElement('small',translate(source.category) + ' · ' + translate(source.region) + ' ' + translate(source.platform) + ' · ' + source.date),
+      radarElement('h3',translate(source.name)));
+    const metrics = radarElement('dl');
+    for (const [label,value] of [[translate('源市场 30 天成交'),source.sold + localText(' 件',' units',' uds.') + ' · ' + translate(source.kind)],
+      [localText('订单情景','Order scenario','Escenario de pedidos') + (destination ? ' · ' + translate(destination) : ''), forecast ? forecast[0] + ' (' + forecast[1] + '–' + forecast[2] + ')' : translate('待验证')]]) {
+      const group = radarElement('div'); group.append(radarElement('dt',label),radarElement('dd',value)); metrics.append(group);
+    }
+    const details = radarElement('details');
+    details.append(radarElement('summary',translate('查看走势与依据')));
+    const chart = radarElement('div',null,'radar-chart');
+    const ceiling = Math.max(1,...history.map(row=>row.sold));
+    for (const row of history) {
+      const line = radarElement('div',null,'radar-point');
+      const bar = radarElement('meter'); bar.max = ceiling; bar.value = row.sold;
+      bar.setAttribute('aria-label',row.date+' 成交 '+row.sold+' 件');
+      line.append(radarElement('span',row.date),bar,radarElement('span',String(row.sold))); chart.append(line);
+    }
+    details.append(chart,radarElement('p',localText('源市场记录：','Source evidence: ','Datos de origen: ')+translate(source.source)));
+    if (target) details.append(radarElement('p',localText('目标市场记录：','Target evidence: ','Datos del destino: ')+translate(target.platform)+' · '+target.date+' · '+translate(target.kind)+' · '+translate(target.source)));
+    if (forecast) details.append(radarElement('p',localText('目标地首单 ÷ 访客：','Target first orders ÷ visitors: ','Primeros pedidos ÷ visitantes: ')+target.paid+'/'+target.visits+
+      localText('。同类访客情景：','. Comparable visit scenario: ','. Escenario de visitas comparables: ')+expected+
+      localText('。区间只反映样本波动。','. Range reflects sampling uncertainty.','. El intervalo solo refleja la incertidumbre de la muestra.')));
+    card.append(metrics,radarElement('p',translate(next)+' · '+translate(advice),'radar-next'),details);
+    return card;
+  }));
+  if (!opportunities.length) {
+    const empty = radarElement('div',null,'empty-radar');
+    empty.append(radarElement('p',localText('这个筛选范围没有记录。还没数据？先看有出处的商品线索。','No records match. Start with sourced ideas if you have no data yet.','No hay coincidencias. Explora ideas con fuentes si aún no tienes datos.')));
+    const reset = radarElement('button',localText('清除筛选','Clear filters','Limpiar filtros'),'secondary');
+    reset.type = 'button'; reset.addEventListener('click',()=>useRadarMode(boardMode));
+    const start = radarElement('button',translate('发现选品'));
+    start.type = 'button'; start.addEventListener('click',()=>showView('discover'));
+    const actions = radarElement('div',null,'actions');
+    actions.append(reset,start); empty.append(actions); radar.Grid.append(empty);
+  }
+  radar.Export.disabled = !savedSnapshots.length;
+  renderBacktest();
+}
+
+function useRadarMode(mode) {
+  boardMode = mode;
+  radar.Date.value = '';
+  radar.Platform.value = '';
+  radar.Query.value = '';
+  refreshRadar();
+}
+document.querySelector('#radarFilters').addEventListener('input',refreshRadar);
+radar.Demo.addEventListener('click',()=>useRadarMode('demo'));
+radar.Actual.addEventListener('click',()=>useRadarMode('actual'));
+radar.File.addEventListener('change',async()=>{
+  const file = radar.File.files[0];
+  if (!file) return;
+  if (file.size > 500000) {radar.ImportStatus.textContent = '文件过大，请分批导入。';return;}
+  try {radar.Input.value = await file.text();} catch {radar.ImportStatus.textContent = '读取失败，请粘贴文本。';}
+});
+radar.Import.addEventListener('click',()=>{
+  try {
+    const incoming = parseSnapshots(radar.Input.value.trim());
+    if (!incoming.length) throw new Error('请先粘贴或选择数据。');
+    const key = row=>JSON.stringify([row.date,row.name,row.category,row.platform,row.region]);
+    savedSnapshots = [...new Map([...savedSnapshots,...incoming].map(row=>[key(row),row])).values()];
+    try {
+      localStorage.setItem(radarKey,snapshotText(savedSnapshots));
+      radar.ImportStatus.textContent = '已导入，可按日期切换并查看历史。';
+    } catch { radar.ImportStatus.textContent = '当前浏览器不能保存，请下载本轮记录。'; }
+    useRadarMode('actual');
+  } catch (error) {radar.ImportStatus.textContent = error.message;}
+});
+radar.Export.addEventListener('click',()=>{
+  const url = URL.createObjectURL(new Blob([snapshotText(savedSnapshots)],{type:'text/tab-separated-values;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url; link.download = '爆品罗盘-市场记录.tsv'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+const translations = new Map(`
+爆品罗盘|Product Compass|Brújula de productos
+发现选品|Discover|Descubrir
+评估商品|Evaluate|Evaluar
+跨区选品榜|Market Radar|Radar de mercados
+下一款，往哪走？|Find your next product.|Encuentra tu próximo producto.
+发现好商品，用市场数据验证下一步。|Discover product ideas and test them with market data.|Descubre ideas y ponlas a prueba con datos de mercado.
+评估我的商品|Evaluate my product|Evaluar mi producto
+转动罗盘|Spin the compass|Girar la brújula
+筛选机会|Filter opportunities|Filtrar oportunidades
+方向|Category|Categoría
+全部|All|Todas
+礼物与配饰|Gifts and accessories|Regalos y accesorios
+旅行收纳|Travel organization|Organización para viajes
+手作与设计|Craft and design|Artesanía y diseño
+厨房餐饮|Kitchen and dining|Cocina y comedor
+车载用品|Auto accessories|Accesorios para auto
+居家纺织|Home textiles|Textiles del hogar
+数码配件|Tech accessories|Accesorios tecnológicos
+服饰配件|Fashion accessories|Accesorios de moda
+整理储物|Storage|Almacenamiento
+新手 · 找品类|Beginner · Find a category|Principiante · Buscar categoría
+商家 · 分析店铺数据|Seller · Analyze store data|Vendedor · Analizar datos de tienda
+今日推荐|Today's pick|Selección de hoy
+关闭|Close|Cerrar
+转一下，找下一款。|One spin. Your next idea.|Un giro. Tu próxima idea.
+挑商品，算订单，定下一步。|Pick, estimate, test.|Elige, estima y prueba.
+快速估订单|Quick order estimate|Estimar pedidos
+过去访客|Past visitors|Visitas anteriores
+过去支付首单|Paid first orders|Primeros pedidos pagados
+预计访客|Expected visitors|Visitas esperadas
+估算|Estimate|Estimar
+用模拟数据试算|Try sample data|Probar datos simulados
+O1 模型|O1 model|Modelo O1
+选品线索|Product ideas|Ideas de producto
+品类|Category|Categoría
+看全部|See all|Ver todo
+分析店铺数据|Analyze store data|Analizar datos de tienda
+比赛作品说明|Competition project|Proyecto del concurso
+联网趋势|Online trends|Tendencias en línea
+公开主题|Public topic|Tema público
+查询近期趋势|Fetch recent trends|Consultar tendencias recientes
+立即刷新|Refresh now|Actualizar ahora
+查不同地区|Compare regions|Comparar regiones
+有自己的数据时，再做销量估算。|Use your own records to estimate orders.|Usa tus propios datos para estimar pedidos.
+有出处的选品线索|Product ideas with sources|Ideas con fuentes
+平台公开资料 · 每条可查原文|Public platform data · Check the original source|Datos públicos · Consulta la fuente original
+零数据起步|Start without your own data|Empieza sin datos propios
+挑一款 → 看出处 → 查本地 5 款对手。|Pick an idea, check the source, then compare five local offers.|Elige una idea, consulta la fuente y compara cinco ofertas locales.
+我的关注|Watchlist|Lista de seguimiento
+先看这三款|Three ideas to test|Tres ideas para probar
+产品示意图 · 候选方向，待市场验证|Concept images · Ideas to validate|Imágenes conceptuales · Ideas por validar
+河北白沟 · 箱包现货|Baigou, China · Bag sourcing|Baigou, China · Proveedores de bolsos
+原创设计 · 3D 打印打样|Original design · 3D prototyping|Diseño original · Prototipos 3D
+河北高阳 · 纺织档口|Gaoyang, China · Textile sourcing|Gaoyang, China · Proveedores textiles
+扁平数码收纳包|Slim tech organizer|Estuche tecnológico fino
+可拆式绕线扣|Removable cable clip|Clip desmontable para cables
+便携双面擦拭布|Portable double-sided cloth|Paño portátil de doble cara
+薄型旅行整理袋|Slim travel organizer|Organizador fino de viaje
+先验证：装下充电头和两根线后，放进通勤包会不会鼓。|Test whether a charger and two cables fit without making the bag bulky.|Prueba si caben un cargador y dos cables sin abultar el bolso.
+先验证：两种线径能不能都扣稳，反复开合会不会松。|Test both cable sizes and repeat opening the clip.|Prueba dos grosores de cable y varias aperturas del clip.
+先验证：同尺寸下掉不掉毛，做组合装后运费还合不合算。|Check for lint and calculate shipping for a multipack.|Comprueba si suelta pelusa y calcula el envío de un paquete.
+带入评估|Evaluate this idea|Evaluar esta idea
+运行示例|Run example|Ver ejemplo
+商品资料|Product details|Datos del producto
+商品名称|Product name|Nombre del producto
+采购方向|Sourcing category|Categoría de abastecimiento
+箱包 / 收纳|Bags / organization|Bolsos / organización
+毛巾 / 纺织日用|Everyday textiles|Textiles de uso diario
+原创 3D 打印|Original 3D printing|Impresión 3D original
+其他日用小商品|Other everyday goods|Otros artículos cotidianos
+目标市场及渠道|Target market and channel|Mercado y canal de destino
+想验证的卖点|Feature to test|Ventaja que quieres probar
+市场证据|Market evidence|Datos de mercado
+填写同一款、同一渠道、同一时间段的数据。场景假设也可以填写。|Use the same product, channel and period. You can also enter a scenario.|Usa el mismo producto, canal y periodo. También puedes introducir un escenario.
+证据类型|Evidence type|Tipo de dato
+假设情景|Assumed scenario|Escenario hipotético
+实测试卖数据|Trial sales data|Datos de venta de prueba
+商品页访问量|Product page visits|Visitas a la ficha
+支付订单数|Paid orders|Pedidos pagados
+同类到手价中位数（元）|Median delivered price (CNY)|Mediana del precio con envío (CNY)
+差异验证|Feature validation|Validación de la ventaja
+尚未验证|Pending validation|Pendiente de validar
+访谈有人反馈需要|Need reported in interviews|Necesidad mencionada en entrevistas
+有人为这个卖点付费|Buyers paid for this feature|Compradores pagaron por esta ventaja
+记录来源或日期|Source or date|Fuente o fecha
+同类商品 · 近 30 天|Comparable products · Last 30 days|Productos comparables · Últimos 30 días
+竞品销量来源|Competitor sales source|Fuente de ventas de competidores
+平台成交数据|Platform transaction data|Datos de transacciones de la plataforma
+第三方估算|Third-party estimate|Estimación externa
+演示假设|Demo assumptions|Supuestos de la demostración
+统计截止日|As-of date|Fecha de corte
+来源名称或链接|Source name or link|Nombre o enlace de la fuente
+竞品记录|Competitor records|Registros de competidores
+首月能做到竞品中位销量的多少？（%）|First-month share of median competitor sales (%)|Porcentaje de la mediana de ventas de competidores en el primer mes (%)
+每单收益|Order economics|Rentabilidad por pedido
+每单收益 · 统一换算为人民币|Order economics · Enter in CNY|Rentabilidad por pedido · En CNY
+顾客实付|Amount paid by customer|Importe pagado por el cliente
+拿货或制作成本|Sourcing or production cost|Coste de compra o fabricación
+包装、物流及履约|Packaging, shipping and fulfillment|Embalaje, envío y gestión
+平台、支付及适用税费|Platform fees, payment fees and taxes|Comisiones, pagos e impuestos
+预估退款及损耗|Estimated returns and losses|Devoluciones y pérdidas estimadas
+平均获客成本|Average acquisition cost|Coste medio de captación
+供应验证|Supply checks|Verificación de suministro
+起订量（件）|Minimum order quantity|Pedido mínimo (unidades)
+补货时间（天）|Restock lead time (days)|Reposición (días)
+样品及报价|Sample and quote|Muestra y presupuesto
+未确认|Unconfirmed|Sin confirmar
+已有报价，样品待验|Quote received, sample pending|Presupuesto recibido, muestra pendiente
+已验样并确认报价|Sample checked and quote confirmed|Muestra revisada y presupuesto confirmado
+评估这款商品|Evaluate product|Evaluar producto
+清空|Clear|Limpiar
+导出评估记录|Export evaluation|Exportar evaluación
+评估结果|Evaluation|Evaluación
+等待商品资料|Add product details|Añade los datos del producto
+可先运行收纳包示例，熟悉结果后再换成自己的报价和试卖数据。|Run the organizer example, then try your own figures.|Ejecuta el ejemplo del estuche y luego prueba con tus datos.
+访问到支付转化|Visit-to-order conversion|Conversión de visita a pedido
+每单贡献 · 扣获客|Contribution per order after acquisition|Margen por pedido tras captación
+获客成本上限 / 单|Acquisition cost ceiling / order|Límite de captación por pedido
+为什么这么判断|Why this assessment|Motivo de la evaluación
+同类商品竞争力|Competitor comparison|Comparación con competidores
+建议优先改进|What to improve first|Qué mejorar primero
+销量情景|Sales scenario|Escenario de ventas
+采购渠道|Sourcing options|Opciones de suministro
+下一轮怎么验证|What to test next|Qué probar después
+查看模拟榜|See simulated market|Ver mercado simulado
+截至日期|As-of date|Fecha de corte
+源地区 → 目标地区|Source → target region|Región de origen → destino
+原市场平台|Source marketplace|Plataforma de origen
+全部平台|All marketplaces|Todas las plataformas
+找品类或商品|Find a category or product|Buscar categoría o producto
+例如 收纳、3D 打印|e.g. organizer, 3D printing|p. ej. organizador, impresión 3D
+目标地区预期访客|Expected visits in target region|Visitas esperadas en destino
+导入自己的平台记录|Import your own marketplace data|Importar datos propios
+从后台或授权数据源整理成表格。可粘贴 TSV 或用竖线分隔。日期格式 YYYY-MM-DD。未知填「-」，每条记录用截至该日期的 30 天窗口。|Paste TSV or pipe-delimited rows from an authorized source. Use YYYY-MM-DD, use “-” for missing values, and enter the 30 days ending on that date.|Pega filas TSV o separadas por barras desde una fuente autorizada. Usa YYYY-MM-DD y «-» para datos ausentes. Usa los 30 días hasta esa fecha.
+口径填「实测」或「估算」。商品名须对应同一规格。贡献使用订单扣除变动成本后的金额。导入后仅存在这个浏览器里，可下载记录以便换设备。|Enter “measured” or “estimated”. Match product specifications and enter contribution after variable costs. Records stay in this browser; download a backup to move them.|Escribe «medido» o «estimado». Usa la misma especificación y el margen tras costes variables. Los registros quedan en este navegador; descarga una copia para trasladarlos.
+选择 TSV / 文本文件|Select TSV / text file|Seleccionar archivo TSV o de texto
+按一行一条记录导入|Import one record per row|Importar un registro por fila
+导入记录|Import records|Importar registros
+下载记录|Download records|Descargar registros
+查看我的记录|My records|Mis registros
+历史回测 · 验证预测误差|Historical backtest · Check forecast error|Prueba histórica · Verifica el error
+商品试卖复盘 · 按版本录入访客、使用和订单|Trial review · Visits, usage and orders by version|Revisar pruebas · Visitas, uso y pedidos por versión
+试卖复盘|Trial review|Revisión de pruebas
+运行复盘模拟|Run trial simulation|Simular prueba
+录入一款商品的各渠道记录|Enter channel data for one product|Introduce datos por canal para un producto
+数据类型|Data type|Tipo de dato
+自有实测|Own measurements|Mediciones propias
+模拟|Simulated|Simulado
+虚构样本|Fictional sample|Muestra ficticia
+虚构小单|Fictional trial|Prueba ficticia
+虚构线索|Fictional lead|Pista ficticia
+实测|Measured|Medido
+估算|Estimated|Estimado
+目标支付首单（30 天）|First paid order goal (30 days)|Meta de primeros pedidos pagados (30 días)
+预计 30 天商品页独立访客|Expected unique product visitors in 30 days|Visitantes únicos esperados en 30 días
+统计周期或来源|Reporting period or source|Periodo o fuente
+渠道记录|Channel records|Registros por canal
+版本试验使用同期、相近流量，且只改变一个关键变量|Versions use similar traffic in the same period and change one variable|Las versiones usan tráfico similar en el mismo periodo y cambian una variable
+分析并生成复测建议|Analyze and suggest next tests|Analizar y sugerir pruebas
+导出本轮|Export this trial|Exportar esta prueba
+每个平台下一步做什么|Next step by marketplace|Siguiente paso por plataforma
+等待数据|Add trial data|Añade datos de prueba
+待验证|Needs evidence|Faltan datos
+待补|Missing|Falta el dato
+源市场 30 天成交|Source-market units sold · 30 days|Unidades vendidas en origen · 30 días
+查看走势与依据|Trend and evidence|Tendencia y evidencia
+值得做小单复测|Run another small trial|Repite una prueba pequeña
+暂缓试卖|Pause the trial|Pausa la prueba
+补目标市场证据|Gather local market evidence|Reúne datos del mercado de destino
+先核对源市场需求|Check source-market demand|Verifica la demanda en origen
+先改善目标地区转化|Improve target-market conversion|Mejora la conversión en destino
+在目标站用同价、同规格复测。只改一个卖点，跟踪首单、退款与每单贡献。|Retest in the target market at the same price and specs. Change one feature and track first orders, returns and margin.|Repite en el destino con igual precio y especificaciones. Cambia una ventaja y mide pedidos, devoluciones y margen.
+先查目标站同规格商品、到手价和差评，再用同款素材做小样验证。|Check local alternatives, delivered prices and complaints. Then run a small trial.|Revisa alternativas, precios con envío y quejas en destino. Después realiza una prueba pequeña.
+目标地区每单贡献非正。先复核进货、运费、平台费和退款成本。|Target-market contribution is non-positive. Review sourcing, shipping, fees and returns.|El margen por pedido no es positivo. Revisa compra, envío, comisiones y devoluciones.
+源市场本期记录为零。先复核记录和规格，再考虑跨区试卖。|Source-market sales are zero for this period. Check the records and specs before testing abroad.|Las ventas en origen son cero en este periodo. Revisa los registros y las especificaciones.
+先查商品页流量和到手价。根据同款差评改一项，再测首单表现。|Check traffic and delivered price. Fix one recurring complaint and measure first orders again.|Revisa tráfico y precio final. Corrige una queja frecuente y vuelve a medir los primeros pedidos.
+收纳|Organization|Organización
+纺织日用|Everyday textiles|Textiles de uso diario
+3D 打印|3D printing|Impresión 3D
+美国|United States|Estados Unidos
+英国|United Kingdom|Reino Unido
+新加坡|Singapore|Singapur
+中国|China|China
+亚马逊|Amazon|Amazon
+希音|SHEIN|SHEIN
+速卖通|AliExpress|AliExpress
+暂缓上新 · 先调整成本或售价|Hold launch · Review cost or price|Aplaza el lanzamiento · Revisa coste o precio
+证据不足 · 先补资料|Add evidence before deciding|Añade datos antes de decidir
+假设下可行 · 值得验证|Scenario looks viable · Test it|El escenario parece viable · Pruébalo
+建议小单上新 · 先验证差异款|Small trial suggested · Test the differentiator|Prueba pequeña · Valida la ventaja
+继续小单复测|Continue small trials|Continúa con pruebas pequeñas
+先补成交证据|Collect transaction evidence|Recopila datos de ventas
+暂缓放量|Hold scaling|Aplaza la ampliación
+先验证转化|Validate conversion|Valida la conversión
+暂无成交信号 · 先核对流量与报价|No sales signal yet · Check traffic and price|Sin señal de ventas · Revisa el tráfico y el precio
+有初步信号 · 继续验证|Early signal · Keep testing|Señal inicial · Sigue probando
+建议小单上新 · 先验证转化|Small trial suggested · Validate conversion|Prueba pequeña · Valida la conversión
+可继续小批上新 · 复测表现|Continue small trials · Retest performance|Continúa con una prueba pequeña · Revisa resultados
+已有同类需求线索 · 先补齐上新条件|Demand signal found · Complete launch checks|Hay indicios de demanda · Completa las comprobaciones
+暂缓上新 · 同类样本暂无成交|Hold launch · Comparables show no sales|Aplaza el lanzamiento · Sin ventas comparables
+`.trim().split('\n').map(line => {const [key,en,es] = line.split('|');return [key,{en,es}];}));
+let locale = 'zh-CN';
+const localText = (zh,en,es) => locale === 'en' ? en : locale === 'es' ? es : zh;
+const translate = text => translations.get(text)?.[locale] || text;
+const langSelect = document.querySelector('#language');
+const textNodes = [];
+const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  const value = node.nodeValue;
+  const key = value.trim();
+  if (translations.has(key)) textNodes.push({node,key,value});
+}
+const publicSignals = [
+  {id:'packing', group:'travel', category:'bag', bg:'#e7efde', name:['轻薄压缩旅行收纳袋','Slim compression packing cubes','Organizadores finos de compresión'], signal:['畅销类目线索','Bestseller category','Categoría de superventas'], source:'Amazon', date:'2026-12-07', basis:['核对日 · 官方选品文章','Checked · official product guide','Verificado · guía oficial'], reason:['官方文章列出压缩收纳类。先把满装厚度和拉链顺滑度做成可比较的卖点。','Amazon lists compression organizers. Compare packed thickness and zipper operation.','Amazon incluye organizadores de compresión. Compara el grosor con carga y la cremallera.'], url:'https://sell.amazon.com/blog/product-ideas'},
+  {id:'pet', group:'gifting', category:'other', bg:'#ede5f5', name:['定制宠物姓名挂饰','Personalized pet name ornament','Adorno personalizado para mascotas'], signal:['约 2 倍搜索','About 2× searches','Aprox. 2× búsquedas'], source:'Etsy', date:'2026-09-14', basis:['数据截至 · 宠物礼物相关搜索同比','Data cutoff · pet gift searches, year over year','Fecha de corte · búsquedas de regalos para mascotas, interanual'], reason:['宠物礼物搜索上升。这款是细分猜想，先比较目标站同款能否提供本地语言定制。','Pet gift searches rose. Test whether local-language personalization sets this idea apart.','Subieron las búsquedas de regalos para mascotas. Comprueba si la personalización local destaca.'], url:'https://www.etsy.com/seller-handbook/article/seller-trend-report-fall-and-winter-2026/1521255894814'},
+  {id:'sewing', group:'craft', category:'other', bg:'#f7e5d2', name:['初学者缝纫纸样','Beginner sewing patterns','Patrones de costura para principiantes'], signal:['+125% 搜索','+125% searches','+125 % en búsquedas'], source:'Etsy', date:'2026-09-14', basis:['数据截至 · 初学者缝纫纸样搜索同比','Data cutoff · beginner patterns, year over year','Fecha de corte · patrones para principiantes, interanual'], reason:['平台报告显示入门纸样搜索增长。先让新手试做，记录最容易卡住的那一步。','The platform reports search growth. Have beginners test which step needs a better guide.','La plataforma informa de más búsquedas. Pide a principiantes que indiquen qué paso cuesta más.'], url:'https://www.etsy.com/seller-handbook/article/seller-trend-report-fall-and-winter-2026/1521255894814'}
+];
+const signalGroups = [
+  ['gifting','礼物与配饰'],['travel','旅行收纳'],['craft','手作与设计'],['kitchen','厨房餐饮'],
+  ['auto','车载用品'],['home','居家纺织'],['tech','数码配件'],['fashion','服饰配件'],['storage','整理储物']
+];
+const amazonIdeas = [
+  ['lid','kitchen',['折叠微波炉盖','Collapsible microwave cover','Tapa plegable para microondas'],['先核对材质说明，再比较折叠后高度和手柄好不好拿。','Check material documentation, folded height and grip.','Revisa la documentación del material, la altura plegada y el agarre.']],
+  ['tumbler','kitchen',['旅行随行杯','Travel tumbler','Vaso térmico de viaje'],['同容量比较杯托适配和密封体验。','Compare cup-holder fit and sealing at equal capacity.','Compara ajuste y sellado con la misma capacidad.']],
+  ['hooks','auto',['车座头枕挂钩','Car headrest hooks','Ganchos para reposacabezas'],['先量杆距和安装空间，区分适配车型。','Measure rod spacing and installation clearance.','Mide la separación de varillas y el espacio de instalación.']],
+  ['coasters','auto',['车载杯垫','Car cup holder coasters','Posavasos para auto'],['先看直径、厚度和好不好取出。','Compare diameter, thickness and ease of removal.','Compara diámetro, grosor y facilidad de extracción.']],
+  ['screen','tech',['手机屏幕保护膜','Phone screen protector','Protector de pantalla'],['只比同机型，测试贴膜失败与翘边。','Use the same phone model and test fitting and edge lift.','Usa el mismo modelo y comprueba ajuste y bordes.']],
+  ['bags','storage',['真空压缩储物袋','Vacuum storage bags','Bolsas de vacío'],['同尺寸比较封口漏气和重复使用。','Compare leaks and reusability at the same size.','Compara fugas y reutilización con el mismo tamaño.']],
+  ['dish','home',['厨房清洁布组合','Kitchen cleaning cloth set','Paños de cocina'],['比较吸水、洗后掉毛和单包装重量。','Compare absorbency, lint after washing and parcel weight.','Compara absorción, pelusa y peso del paquete.']]
+];
+for (const [id,group,name,reason] of amazonIdeas) {
+  publicSignals.push({id,group,name,reason,category:'other',bg:'#e7efde',
+    signal:['畅销类目线索','Bestseller category','Categoría de superventas'],source:'Amazon',date:'2026-12-08',
+    basis:['核对日 · 官方选品文章','Checked · official product guide','Verificado · guía oficial'],url:'https://sell.amazon.com/blog/product-ideas'});
+}
+publicSignals.push({
+  id:'brooch',group:'fashion',category:'other',bg:'#ede5f5',
+  name:['复古风男士胸针','Vintage-style men’s brooch','Broche masculino de estilo vintage'],
+  signal:['+70% 平台指标','+70% platform metric','+70 % en la plataforma'],source:'Etsy',date:'2026-09-14',
+  basis:['数据截至 · 报告同比口径','Data cutoff · Report year-over-year basis','Fecha de corte · Comparación interanual'],
+  reason:['报告列出男士胸针增长。先选一种搭配场景，验证别针固定和佩戴重量。','The report shows growth for men’s brooches. Pick one styling use and test the pin and weight.','El informe muestra crecimiento. Elige un estilo y prueba el cierre y el peso.'],
+  url:'https://www.etsy.com/seller-handbook/article/seller-trend-report-fall-and-winter-2026/1521255894814'
+});
+const signalFilter = document.querySelector('#signalFilter');
+let watchedSignals = new Set();
+try { watchedSignals = new Set(JSON.parse(localStorage.getItem('baopin-watch') || '[]').filter(id => publicSignals.some(item => item.id === id))); } catch {}
+const dailyKey = 'baopin-daily-pick-v1';
+const dayKey = date => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+let dailyPick = null;
+try { dailyPick = JSON.parse(localStorage.getItem(dailyKey) || 'null'); } catch {}
+const spinButton = document.querySelector('#spinCompass');
+const visualSpin = document.querySelector('#visualSpin');
+const moreSignals = document.querySelector('#moreSignals');
+const dailyDialog = document.querySelector('#dailyDialog');
+let signalsExpanded=false;
+let highlighted = '';
+const signalText = fields => localText(...fields);
+function visibleSignals() {
+  return publicSignals.filter(item => signalFilter.value === 'all' || !signalFilter.value || item.group === signalFilter.value);
+}
+function updateSpinLabel() {
+  const today = dailyPick?.day === dayKey(new Date()) ? dailyPick : null;
+  highlighted = today?.id || '';
+  const item = publicSignals.find(entry => entry.id === highlighted);
+  const label = item ? localText('查看今日推荐','View today’s pick','Ver la selección de hoy') :
+    localText('转动罗盘 · 每日一次','Spin once a day','Gira una vez al día');
+  spinButton.textContent = label;
+  spinButton.setAttribute('aria-label',label);
+  visualSpin.setAttribute('aria-label',label);
+  document.querySelector('#spinResult').textContent = item
+    ? localText('罗盘推荐调研：','Research pick: ','Idea para investigar: ') + signalText(item.name) : '';
+}
+function signalCard(item, inDialog = false) {
+    const card = radarElement('article',null,'card');
+    if (item.id === highlighted) card.setAttribute('data-highlighted','');
+    const top = radarElement('div',null,'signal-card-main');
+    top.style.setProperty('--signal-bg',item.bg);
+    top.append(radarElement('strong',signalText(item.signal)));
+    const body = radarElement('div',null,'card-body');
+    const actions = radarElement('div',null,'card-actions');
+    const source = radarElement('a',localText('查看来源','View source','Ver fuente'));
+    source.href = item.url; source.target = '_blank'; source.rel = 'noopener noreferrer';
+    const compare = radarElement('a',localText('查同类已成交商品','Find comparable sales','Buscar ventas comparables'));
+    const query = new URLSearchParams({_nkw:item.name[1],LH_Sold:'1',LH_Complete:'1'});
+    compare.href = 'https://www.ebay.com/sch/i.html?' + query.toString();
+    compare.target = '_blank'; compare.rel = 'noopener noreferrer';
+    const watch = radarElement('button',watchedSignals.has(item.id) ? localText('取消关注','Unfollow','Dejar de seguir') : localText('加入关注','Watch this idea','Seguir esta idea'));
+    watch.type = 'button';
+    watch.addEventListener('click',()=>{
+      if (watchedSignals.has(item.id)) watchedSignals.delete(item.id);
+      else watchedSignals.add(item.id);
+      try { localStorage.setItem('baopin-watch',JSON.stringify([...watchedSignals])); } catch {}
+      renderSignals();
+      if (inDialog) renderDailyCard();
+    });
+    const evaluateButton = radarElement('button',translate('带入评估'));
+    evaluateButton.type = 'button';
+    evaluateButton.addEventListener('click',()=>{
+      if (dailyDialog.open) dailyDialog.close();
+      form.reset();
+      form.elements.namedItem('name').value = signalText(item.name);
+      form.elements.namedItem('category').value = item.category;
+      form.elements.namedItem('difference').value = signalText(item.reason);
+      showView('evaluate');
+    });
+    if (inDialog) {
+      const estimate = radarElement('button',translate('快速估订单'));
+      estimate.type = 'button';
+      estimate.addEventListener('click',()=>openQuickEstimate(item));
+      actions.append(source,compare,watch,estimate,evaluateButton);
+    } else {
+      actions.append(source,watch);
+    }
+    body.append(radarElement('small',item.source + ' · ' + item.date),radarElement('h3',signalText(item.name)),
+      radarElement('span',signalText(item.basis),'signal-period'));
+    if (inDialog) body.append(radarElement('p',signalText(item.reason)));
+    else {
+      const details=radarElement('details',null,'evidence-more');
+      details.append(radarElement('summary',localText('为什么值得看','Why this idea','Por qué esta idea')),radarElement('p',signalText(item.reason)),compare,evaluateButton);
+      body.append(details);
+    }
+    body.append(actions);
+    if (inDialog) {
+      const steps = radarElement('ol',null,'trial-steps');
+      for (const text of [
+        localText('查目标站 5 款同类的到手价和差评。','Compare five local offers and their complaints.','Compara cinco ofertas locales y sus quejas.'),
+        localText('拿样验证一个卖点，记录成本。','Test one feature on a sample and record costs.','Prueba una ventaja y anota los costes.'),
+        localText('小流量复测，记录转化、退款和每单贡献。','Run a small trial and track conversion, returns and margin.','Haz una prueba pequeña y mide conversión, devoluciones y margen.')
+      ]) steps.append(radarElement('li',text));
+      body.append(radarElement('h3',localText('怎么试这款','Trial plan','Plan de prueba')),steps);
+    }
+    card.append(top,body);
+    return card;
+}
+function renderSignals() {
+  const ideas=visibleSignals();
+  document.querySelector('#signalCards').replaceChildren(...(signalsExpanded?ideas:ideas.slice(0,3)).map(item=>signalCard(item)));
+  moreSignals.hidden=ideas.length<=3;
+  moreSignals.textContent=signalsExpanded ? localText('收起','Show less','Ver menos') : translate('看全部');
+  moreSignals.setAttribute('aria-expanded',String(signalsExpanded));
+  const watchList = document.querySelector('#signalWatch');
+  watchList.replaceChildren(...publicSignals.filter(item=>watchedSignals.has(item.id)).map(item=>radarElement('li',signalText(item.name))));
+  if (!watchedSignals.size) watchList.append(radarElement('li',localText('关注后显示在这里','Watched ideas appear here','Las ideas guardadas aparecen aquí')));
+}
+function renderDailyCard() {
+  const item = publicSignals.find(entry=>entry.id === highlighted);
+  if (item) document.querySelector('#dailyCard').replaceChildren(signalCard(item,true));
+}
+spinButton.addEventListener('click',()=>{
+  if (spinButton.disabled) return;
+  const day = dayKey(new Date());
+  let newSpin=false;
+  try {
+    const stored = JSON.parse(localStorage.getItem(dailyKey) || 'null');
+    if (stored?.day === day && publicSignals.some(item => item.id === stored.id)) dailyPick = stored;
+  } catch {}
+  if (dailyPick?.day !== day || !publicSignals.some(item=>item.id === dailyPick?.id)) {
+    const choices = visibleSignals();
+    const index = Math.floor(Math.random()*choices.length);
+    dailyPick = {day,id:choices[index].id};
+    try { localStorage.setItem(dailyKey,JSON.stringify(dailyPick)); } catch {}
+    document.querySelector('.needle').style.setProperty('--heading',760 + index * 47 + 'deg');
+    newSpin=true;
+  }
+  const reveal=()=>{
+    spinButton.disabled=false;visualSpin.disabled=false;
+    visualSpin.removeAttribute('data-spinning');
+    updateSpinLabel();
+    renderSignals();
+    renderDailyCard();
+    if (!dailyDialog.open && !document.querySelector('#discover').hidden && !quickDialog.open) dailyDialog.showModal();
+  };
+  if (newSpin && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    spinButton.disabled=true;visualSpin.disabled=true;
+    visualSpin.setAttribute('data-spinning','');
+    setTimeout(reveal, 950);
+  } else reveal();
+});
+visualSpin.addEventListener('click',()=>spinButton.click());
+signalFilter.addEventListener('change',()=>{signalsExpanded=false;updateSpinLabel();renderSignals();});
+moreSignals.addEventListener('click',()=>{signalsExpanded=!signalsExpanded;renderSignals();});
+document.querySelector('#shopEntry').addEventListener('click',()=>{
+  showView('market');
+  const target = document.querySelector('#storeImport');
+  target.open = true;
+  target.scrollIntoView({block:'start'});
+  document.querySelector('#radarFile').focus();
+});
+
+const quickDialog=document.querySelector('#quickDialog');
+const quickForm=document.querySelector('#quickForm');
+let quickState={item:null,demo:false,estimate:null,error:false};
+function estimateOrders(visits, orders, future) {
+  if (![visits,orders,future].every(Number.isSafeInteger) || visits<1 || orders<0 ||
+      orders>visits || future<1 || Math.max(visits,future)>10000000) return null;
+  const {rate,low,high}=conversionRange(visits,orders);
+  return {rate,point:Math.round(rate*future),low:Math.floor(low*future),high:Math.ceil(high*future),visits,orders};
+}
+function renderQuick() {
+  const container=document.querySelector('#quickResults');
+  const hint=document.querySelector('#quickHint');
+  const next=document.querySelector('#quickNext');
+  document.querySelector('#quickItem').textContent=quickState.item ? signalText(quickState.item.name) : '';
+  const estimate=quickState.estimate;
+  container.hidden=!estimate;
+  next.textContent='';
+  if (!estimate) {
+    hint.textContent=quickState.error ?
+      localText('请填同一款的访客和首单，订单不能超过访客。','Enter matching visits and first orders. Orders cannot exceed visitors.','Introduce visitas y pedidos comparables. Los pedidos no pueden superar las visitas.') :
+      localText('用同商品、同站点数据。没有数据可先跑示例。','Use matching product and market data or try the sample.','Usa datos del mismo producto y mercado o prueba el ejemplo.');
+    return;
+  }
+  const fmt=value=>value.toLocaleString(locale);
+  const cards=[
+    [localText('预计订单','Estimated orders','Pedidos estimados'),fmt(estimate.point)],
+    [localText('转化率区间换算','Range from conversion','Rango de conversión'),fmt(estimate.low)+'–'+fmt(estimate.high)],
+    [localText('样本首单转化','Sample conversion','Conversión de la muestra'),(estimate.rate*100).toFixed(1)+'%']
+  ];
+  container.replaceChildren(...cards.map(([label,value])=>{
+    const tile=radarElement('div');tile.append(radarElement('b',value),radarElement('small',label));return tile;
+  }));
+  hint.textContent=(quickState.demo?localText('模拟数据 · ','Simulation · ','Simulación · '):'')+
+    localText('按相似流量估算。区间来自样本转化率，成交也会随价格和渠道变化。',
+      'Assumes similar traffic. The range reflects conversion uncertainty; price and channel can change orders.',
+      'Supone tráfico similar. El rango refleja la incertidumbre de conversión; precio y canal pueden cambiar los pedidos.');
+  next.textContent=estimate.visits<100 || estimate.orders<5 ?
+    localText('下一步：样本还少，先补一轮真实试卖。','Next: collect more real trial data.','Siguiente paso: recopila más datos reales.') :
+    localText('下一步：只改一个卖点，复测并比较退款与每单贡献。','Next: change one feature and compare returns and margin.','Siguiente paso: cambia una ventaja y compara devoluciones y margen.');
+}
+function openQuickEstimate(item) {
+  if (dailyDialog.open) dailyDialog.close();
+  quickForm.reset();
+  quickState={item,demo:false,estimate:null,error:false};
+  renderQuick();
+  if (!quickDialog.open) quickDialog.showModal();
+}
+function runQuick(demo) {
+  const data=new FormData(quickForm);
+  const values=['visits','orders','future'].map(key=>{
+    const value=data.get(key);
+    return value===null||value==='' ? NaN : Number(value);
+  });
+  const estimate=estimateOrders(...values);
+  quickState={...quickState,demo,estimate,error:!estimate};
+  renderQuick();
+}
+document.querySelector('#quickEstimate').addEventListener('click',()=>openQuickEstimate(null));
+quickForm.addEventListener('submit',event=>{event.preventDefault();runQuick(quickState.demo);});
+quickForm.addEventListener('input',()=>{
+  quickState={...quickState,demo:false,estimate:null,error:false};
+  renderQuick();
+});
+document.querySelector('#quickDemo').addEventListener('click',()=>{
+  for (const [field,value] of Object.entries({visits:500,orders:19,future:2000})) quickForm.elements.namedItem(field).value=value;
+  runQuick(true);
+});
+
+const liveTopics = [
+  ['Vacuum_packing',['真空收纳','Vacuum packing','Envasado al vacío']],
+  ['Sewing',['缝纫','Sewing','Costura']],
+  ['Microwave_oven',['微波炉','Microwave ovens','Microondas']],
+  ['Microfiber',['超细纤维','Microfiber','Microfibra']],
+  ['Brooch',['胸针','Brooches','Broches']],
+  ['Pet',['宠物','Pets','Mascotas']]
+];
+const liveTopic = document.querySelector('#liveTopic');
+const liveButton = document.querySelector('#loadAttention');
+const liveStatus = document.querySelector('#liveStatus');
+let activeTrend;
+let trendState = 'idle';
+let attentionRequest = 0;
+const dayMs = 86400000;
+const refreshIntervalMs = 30 * 60 * 1000;
+let lastAttentionAttempt = 0;
+
+function wikiDate(date) {
+  return date.toISOString().slice(0,10).replace(/-/g,'')+'00';
+}
+function prepareDailyViews(items) {
+  if (!Array.isArray(items)) throw new Error('Missing daily views');
+  const points = items.map(row=>{
+    const stamp = String(row.timestamp || '');
+    if (!/^\d{10}$/.test(stamp) || !Number.isSafeInteger(row.views) || row.views < 0) throw new Error('Invalid daily views');
+    return {date:stamp.slice(0,4)+'-'+stamp.slice(4,6)+'-'+stamp.slice(6,8),views:row.views};
+  }).sort((a,b)=>a.date.localeCompare(b.date));
+  if (points.length < 35 || points.some((point,index)=>index && Date.parse(point.date)-Date.parse(points[index-1].date)!==dayMs)) {
+    throw new Error('Insufficient or incomplete daily views');
+  }
+  return points;
+}
+
+function holtWeek(values) {
+  const alpha = .45, beta = .2, damping = .85;
+  let level = values[0], slope = (values[6]-values[0])/6;
+  for (const value of values.slice(1)) {
+    const next = alpha*value+(1-alpha)*(level+damping*slope);
+    slope = beta*(next-level)+(1-beta)*damping*slope;
+    level = next;
+  }
+  let horizon = 0, week = 0;
+  for (let day = 1; day <= 7; day++) {
+    horizon += damping**day;
+    week += Math.max(0,level+horizon*slope);
+  }
+  return week;
+}
+const sumViews = values=>values.reduce((total,value)=>total+value,0);
+const lastWeek = values=>sumViews(values.slice(-7));
+function forecastAttention(points) {
+  const values = points.map(point=>point.views);
+  const cutoff = values.length-7;
+  let errorNaive=0, errorHolt=0;
+  for (let end=14; end+7<=cutoff; end+=7) {
+    const history = values.slice(0,end);
+    const actual = sumViews(values.slice(end,end+7));
+    errorNaive += Math.abs(lastWeek(history)-actual);
+    errorHolt += Math.abs(holtWeek(history)-actual);
+  }
+  const model = errorHolt < errorNaive ? 'holt' : 'naive';
+  const predict = model === 'holt' ? holtWeek : lastWeek;
+  const current = lastWeek(values);
+  const previous = sumViews(values.slice(-14,-7));
+  const lastHoldoutError = Math.abs(predict(values.slice(0,-7))-current);
+  return {model,current,previous,forecast:Math.round(predict(values)),lastHoldoutError:Math.round(lastHoldoutError)};
+}
+
+function renderAttention() {
+  const statusLines = {
+    idle:localText('查询英文维基百科主题近 42 天的公开浏览量。','Fetch 42 days of public English Wikipedia page views.','Consulta 42 días de visitas públicas a Wikipedia en inglés.'),
+    loading:localText('正在连线 Wikimedia…','Connecting to Wikimedia…','Conectando con Wikimedia…'),
+    failure:localText('暂未拿到足够的连续数据。可重试或换一个主题。','Could not load enough consecutive data. Retry or change topic.','No hay suficientes datos consecutivos. Reintenta o cambia de tema.')
+  };
+  const panel = document.querySelector('#liveResult');
+  panel.hidden = !activeTrend;
+  liveStatus.textContent = statusLines[trendState] || '';
+  if (panel.hidden || !activeTrend) return;
+  const {points,forecast,current,previous,model,lastHoldoutError,topic,checkedAt} = activeTrend;
+  const format = value=>value.toLocaleString(locale);
+  const change = previous ? ((current-previous)/previous*100) : null;
+  const changeLabel = change === null ? '—' : (change > 0 ? '+' : '')+change.toFixed(1)+'%';
+  const values = [
+    [localText('近 7 天阅读量','Past 7-day views','Visitas en 7 días'),format(current)],
+    [localText('较前 7 天变化','Vs prior 7 days','Frente a 7 días previos'),changeLabel],
+    [localText('下周阅读量估算','Next 7-day view estimate','Estimación para 7 días'),format(forecast)]
+  ];
+  document.querySelector('#liveMetrics').replaceChildren(...values.map(([label,value])=>{
+    const tile = radarElement('div',null,'live-stat');
+    tile.append(radarElement('b',value),radarElement('span',label)); return tile;
+  }));
+  const tail=points.slice(-14);
+  const chart=document.querySelector('#liveChart');
+  const maximum=Math.max(1,...tail.map(row=>row.views));
+  chart.setAttribute('aria-label',tail.map(row=>row.date+': '+format(row.views)).join(', '));
+  chart.replaceChildren(...tail.map(row=>{
+    const bar=radarElement('span',null,'attention-bar');
+    bar.style.height=Math.max(4,Math.round(row.views/maximum*80))+'px';
+    bar.title=row.date+': '+format(row.views);return bar;
+  }));
+  const modelLabel = model === 'holt' ? localText('阻尼 Holt','Damped Holt','Holt amortiguado') :
+    localText('沿用上一周','Previous-week baseline','Referencia de la semana anterior');
+  const latest=points.at(-1).date;
+  const todayUtc=new Date().toISOString().slice(0,10);
+  const stale=(Date.parse(todayUtc)-Date.parse(latest))/dayMs>3;
+  const checked=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}).format(checkedAt);
+  const sourceLabel=signalText(topic[1])+' · '+localText('数据截至 ','Data through ','Datos hasta ')+latest+' UTC · '+
+    localText('最近核查 ','Last checked ','Última consulta ')+checked+' UTC+8';
+  liveStatus.textContent = [sourceLabel, stale ? localText('数据偏旧，暂不判断周期','Data is stale; trend stage withheld','Datos desactualizados; sin etapa') : '',
+    trendState==='failure' ? localText('刷新未成功，显示上次可用数据','Refresh failed; showing the last successful result','Falló la actualización; se muestran los últimos datos') :
+    trendState==='loading' ? statusLines.loading : ''].filter(Boolean).join(' · ');
+  const stage=stale || change===null ?
+    localText('暂缺足够的新数据，先看来源日期。','Waiting for enough recent data. Check the source date.','Faltan datos recientes. Revisa la fecha.') :
+    change>=15 ? localText('关注升温 · 查目标站本周同款成交，再决定是否试卖。','Attention rising · Check local transactions before a trial.','Interés al alza · Comprueba ventas locales antes de una prueba.') :
+    change<=-15 ? localText('关注回落 · 看上一波是不是节日或短视频带动，暂缓放量。','Attention easing · Check for a seasonal or viral spike before scaling.','Interés a la baja · Comprueba si hubo un pico estacional o viral antes de ampliar.') :
+    localText('关注平稳 · 优先用小样验证差异化与每单贡献。','Attention stable · Test differentiation and margin with a small sample.','Interés estable · Prueba la diferenciación y el margen con una muestra.');
+  document.querySelector('#liveCycle').textContent=stage;
+  document.querySelector('#liveChartText').textContent=localText(
+    '英文维基百科阅读量。模型：'+modelLabel+'；最近留出周误差 '+format(lastHoldoutError)+' 次。',
+    'English Wikipedia views. '+modelLabel+'; latest holdout error: '+format(lastHoldoutError)+' views.',
+    'Visitas a Wikipedia en inglés. '+modelLabel+'; error en la última semana reservada: '+format(lastHoldoutError)+'.');
+}
+
+async function refreshAttention(force=false) {
+  const topic = liveTopics.find(item=>item[0]===liveTopic.value);
+  if (!topic) return;
+  if (!force && (document.hidden || document.querySelector('#discover').hidden || liveButton.disabled)) return;
+  const now=Date.now();
+  const cacheKey='baopin-public-attention-'+topic[0];
+  if (!force && (!activeTrend || activeTrend.topic[0]!==topic[0])) {
+    try {
+      const cache=JSON.parse(localStorage.getItem(cacheKey)||'null');
+      if (cache && Number.isFinite(cache.checkedAt) && cache.checkedAt<=now) {
+        const points=prepareDailyViews(cache.items);
+        activeTrend={points,topic,checkedAt:cache.checkedAt,...forecastAttention(points)};
+        trendState='ready';renderAttention();
+      }
+    } catch {}
+  }
+  if (!force && (now-lastAttentionAttempt<refreshIntervalMs || (activeTrend?.topic[0]===topic[0] && now-activeTrend.checkedAt<refreshIntervalMs))) return;
+  lastAttentionAttempt=now;
+  const request = ++attentionRequest;
+  const end=new Date(now-dayMs), start=new Date(+end-41*dayMs);
+  const endpoint='https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/'+encodeURIComponent(topic[0])+'/daily/'+wikiDate(start)+'/'+wikiDate(end);
+  liveButton.disabled = true;
+  trendState='loading';renderAttention();
+  try {
+    const response=await fetch(endpoint,{credentials:'omit',signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw new Error('Unavailable data');
+    const {items}=await response.json();
+    const points=prepareDailyViews(items);
+    if (request !== attentionRequest) return;
+    const checkedAt=Date.now();
+    activeTrend={points,topic,checkedAt,...forecastAttention(points)};
+    try {localStorage.setItem(cacheKey,JSON.stringify({items,checkedAt}));} catch {}
+    trendState='ready';
+  } catch { if (request === attentionRequest) trendState='failure'; }
+  finally { if (request === attentionRequest) {liveButton.disabled=false;renderAttention();} }
+}
+liveButton.addEventListener('click',()=>{if(!liveButton.disabled) refreshAttention(true);});
+liveTopic.addEventListener('change',()=>{
+  attentionRequest++;activeTrend=undefined;lastAttentionAttempt=0;liveButton.disabled=false;trendState='idle';renderAttention();refreshAttention();
+});
+document.addEventListener('visibilitychange',()=>refreshAttention());
+document.querySelector('#discoverNav').addEventListener('click',()=>refreshAttention());
+window.addEventListener('online',()=>{lastAttentionAttempt=0;refreshAttention();});
+setInterval(()=>refreshAttention(),refreshIntervalMs);
+function selectLanguage(value) {
+  locale = ['zh-CN','en','es'].includes(value) ? value : 'zh-CN';
+  langSelect.value = locale;
+  document.documentElement.lang = locale;
+  document.title = translate('爆品罗盘');
+  for (const {node,key,value} of textNodes) node.nodeValue = value.replace(key,translate(key));
+  fillRadarSelect(signalFilter,[['all',translate('全部')],...signalGroups.map(([id,label])=>[id,translate(label)])]);
+  fillRadarSelect(liveTopic,liveTopics.map(([value,labels])=>[value,signalText(labels)]));
+  document.querySelector('#radarQuery').placeholder = translate('例如 收纳、3D 打印');
+  document.querySelector('[name="name"]').placeholder = translate('扁平数码收纳包');
+  document.querySelector('[name="market"]').placeholder = localText('例如：美国 / 待定平台','e.g. US / marketplace','p. ej. EE. UU. / plataforma');
+  document.querySelector('#radarInput').placeholder = localText(
+    '日期 | 商品 | 品类 | 平台 | 地区 | 30天成交件数 | 访客 | 支付首单 | 每单贡献（元） | 口径 | 来源',
+    'Date | Product | Category | Marketplace | Region | Sold in 30 days | Visitors | First paid orders | Contribution (CNY) | Basis | Source',
+    'Fecha | Producto | Categoría | Plataforma | Región | Ventas en 30 días | Visitas | Primeros pedidos | Margen (CNY) | Tipo | Fuente');
+  updateSpinLabel();
+  renderSignals();
+  renderQuick();
+  renderAttention();
+  if (dailyDialog.open) renderDailyCard();
+  refreshRadar();
+  if (lastRecord) render(lastRecord.product,lastRecord.assessment);
+  if (marketRecord) drawMarket(marketRecord.input,marketRecord.groups);
+}
+langSelect.addEventListener('change',()=>{
+  try { localStorage.setItem('baopin-compass-language',langSelect.value); } catch {}
+  selectLanguage(langSelect.value);
+});
+let savedLanguage;
+try { savedLanguage = localStorage.getItem('baopin-compass-language'); } catch {}
+selectLanguage(savedLanguage);
+refreshAttention();
+</script>
+</body>
+</html>

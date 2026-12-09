@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爆品罗盘 · O1 方案报告</title>
+<style>
+body{font:15px/1.72 "Microsoft YaHei",system-ui,sans-serif;background:#eef3ee;color:#18342a;margin:0}main{max-width:840px;margin:28px auto;background:white;padding:42px 48px;border-radius:16px}h1,h2,h3{line-height:1.3}h1{font-size:32px;margin:5px 0 15px}h2{color:#145843;border-bottom:1px solid #d6e2d9;padding-bottom:8px;margin-top:30px}.kicker{font-size:14px;color:#386650;font-weight:700}.meta{margin:6px 0}th,td{padding:7px 10px;border-bottom:1px solid #e0e8e1;text-align:left}th{background:#eef5ef}table{border-collapse:collapse;width:100%;margin:13px 0}code,pre{font-family:Consolas,monospace}pre{background:#f0f5f0;padding:12px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){main{margin:0;padding:22px}}@media print{@page{size:A4;margin:15mm}body{background:white;font-size:11pt}main{padding:0;margin:0;max-width:none;border-radius:0}.detail{break-before:page}table,pre{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+  <section>
+    <div class="kicker">SHEIN AI 创新挑战赛 · 全球智能运营 · O1 爆品早知道</div>
+    <h1>作品说明单 · 爆品罗盘</h1>
+    <p class="meta"><strong>队伍名称</strong>　爆品罗盘</p>
+    <p class="meta"><strong>作品名称</strong>　爆品罗盘 · 新品冷启动动销预测</p>
+    <h2>业务问题</h2>
+    <p>新品缺少上架后的销售反馈。作品用上架时可见的商品、店铺和类目特征判断短期动销潜力，给出上新优先级和放行建议。</p>
+    <h2>做法和结果</h2>
+    <p>五分类逻辑回归与 LightGBM 各自估计 S–D 档概率，再按 50/50 融合。排序使用融合概率的期望增益，放行使用温度 1.2 调整后的概率比较期望代价。</p>
+    <table>
+      <thead><tr><th>官方评测器本地回放</th><th>原线性方案</th><th>最终融合方案</th><th>增量</th></tr></thead>
+      <tbody>
+        <tr><td>B04 客观总分</td><td>0.2469</td><td><strong>0.2920</strong></td><td>+0.0451</td></tr>
+        <tr><td>B05 客观总分</td><td>0.2702</td><td><strong>0.3317</strong></td><td>+0.0615</td></tr>
+        <tr><td>B05 排序部分</td><td>0.3925</td><td>0.4096</td><td>+0.0171</td></tr>
+        <tr><td>B05 决策增量</td><td>0.0867</td><td>0.2149</td><td>+0.1282</td></tr>
+      </tbody>
+    </table>
+    <p>B04 用 B01–B03 的 12,618 条训练，验证 3,061 条。B05 用 B01–B04 的 15,679 条训练，验证 4,321 条。公开集 3,000 行两次通过官方校验且字节一致。隐藏榜成绩待主办方评测。</p>
+    <h2>怎样复现</h2>
+    <p>解压代码包，在 Python 3.9.6 与题包指定依赖下执行。融合分支失败时会回退到标准库线性模型。</p>
+    <pre>python predict.py --data-dir "&lt;主办方数据目录&gt;" --out submission.csv</pre>
+    <p>同目录的 <a href="challenge.html">O1 判款演示</a>展示评分流程和验证分数。<a href="index.html">实战工作台</a>可以查看选品、跨区与版本复盘。页面中的手填评分卡用于展示判断逻辑。</p>
+  </section>
+  <section class="detail">
+    <h2>特征与决策</h2>
+    <p>线性分支用价格分桶、属性词、合作模式和交叉特征。LightGBM 利用属性词、价格、同批类目供给与店铺历史的非线性组合。类目、店铺、供应商及属性词的目标编码在训练集内做五折留出编码，验证和待评批次只用训练标签拟合出的映射。快照表按商品上架批次精确相连，商品编号不会作为模型特征。LightGBM 固定 88 轮、单线程，随机种子 71。</p>
+    <p>将两个分支的 P(S) 到 P(D) 取等权平均。排序分由 <code>(15P(S) + 7P(A) + 3P(B) + P(C)) / 15</code> 得出。决策分支把融合概率取对数，除以温度 1.2 后归一化，再按题包代价矩阵选损失更低的一项。</p>
+    <p>排序与决策分别优化。B05 总分按排序 60% 和决策 40% 计算，提升更多来自决策增量。</p>
+    <h2>验证方式</h2>
+    <p>在原始 O1 解压目录运行下列命令。第二行的路径替换为代码包中 <code>predict.py</code> 的位置。用于评分的 B05 真值位于验证数据目录之外。</p>
+    <pre>python make_local_datadir.py --src . --out o1_val --mode val --val-batch B05
+python "&lt;代码包目录&gt;/predict.py" --data-dir o1_val --out val_pred.csv
+python evaluate.py --pred val_pred.csv --truth o1_val_truth.csv --items o1_val/test.csv --train o1_val/train.csv</pre>
+    <p>B04 复跑时，将 B04–B05 的验证集与真值按同一组商品 ID 筛为纯 B04，训练保持 B01–B03。此次使用 Windows 上的 Python 3.9.6、NumPy 1.26.4、Pandas 2.2.3、SciPy 1.13.1、LightGBM 4.5.0。两次公开集运行耗时 38.80 秒和 36.45 秒，SHA-256 均为 <code>8ebe581b62f428bb1e54a3d0cbe75b090233b67babe9c8898055ce27977dff98</code>。赛方运行系统为独立环境。</p>
+    <h2>结果边界</h2>
+    <p>B04 和 B05 参与过方案比较，局部提分不等于隐藏榜表现。快照和标签按题包统一结算。比赛使用脱敏数据的短窗销量档位，真实试卖还需测量采购成本、渠道流量、退货和补货时效。站外市场资料不进入主榜训练、预测或提交 CSV。</p>
+    <p>方法参考：<a href="https://lightgbm.readthedocs.io/en/v4.5.0/Parameters.html">LightGBM 4.5.0 参数文档</a>、<a href="https://proceedings.mlr.press/v70/guo17a.html">Guo 等人的温度校准论文</a>、<a href="https://careers.shein.cn/AI-Challenge">赛事官网</a>。温度参数依据本项目的历史验证实验设置。</p>
+  </section>
+  <section class="detail">
+    <h2>实战演示 · 从上新到复测</h2>
+    <p>实战首页把罗盘、商品证据和快速估单连在一起。估单用同款同站点的访客、支付首单和预期访客计算点估计与转化率区间。内置示例为模拟数据，用 500 名访客、19 笔首单估算 2,000 名相似访客约 76 单，对应的转化率区间换算为 48–118 单。</p>
+    <p>跨区选品榜支持按截止日期、原市场平台、品类和目标地区筛选，包含 19 个平台名称及自定义渠道。源市场的成交件数用来找候选，目标市场的访客和首单用来估算流量情景；两者按地区分开。模拟中，收纳包在美国源平台的 30 天成交记录从 140 到 210 件，新加坡小单以 500 位访客和 19 笔首单估算 2,000 位同类访客约 76 单。缺目标地区数据时提示补证据，录入亏损时提示暂缓。</p>
+    <p>当前输入来自模拟或商家导入的文本与 TSV，支持在浏览器储存多个日期并导出备份。未来发布网页和接入平台接口是独立工作，需要可用的数据授权、定时同步和后端存储。平台名单表示可记录的渠道。</p>
+    <p>实战版含 9 个品类、11 个公开选品线索。罗盘按北京时间每天推荐一次，当前用浏览器本地存储记录当日推荐。参考《爆款筛选预测技术方案》的按时间回测和 MAE 口径，实测成交历史可比较「沿用上期」基线与「温和趋势」，同一商品、同站点至少三个间隔 30 天的窗口才能产生回测样本。模拟和估算数据不用于计算实测误差。</p>
+    <p>联网趋势读取 Wikimedia Analytics 的英文百科主题日阅读量。受 Choi 与 Varian 的外部注意力信号研究启发，公开阅读趋势用于查找调研候选；参考 Hyndman 等人的指数平滑框架，实现简化的阻尼 Holt，以较早历史周比较「沿用上一周」，留出最近一周报告误差。页面打开时检查更新，保持可见时每 30 分钟检查一次。页面同时标明数据截止和最近核查时间，并在数据偏旧时暂停判断周期。该序列只衡量公开内容阅读，订单预测仍由目标站点成交记录产生。候选详情为新手提供竞品核对、卖点试样和小流量复测三步。</p>
+    <p>演示网站的主要导航、输入标签和跨区结果支持简体中文、英语和西班牙语，详尽复盘及录入原文保留原语言。首页罗盘按所选方向轮换有出处的调研商品。素材来自 <a href="https://sell.amazon.com/blog/product-ideas">Amazon 官方选品文章</a>和 <a href="https://www.etsy.com/seller-handbook/article/seller-trend-report-fall-and-winter-2026/1521255894814">Etsy 2026 秋冬趋势报告</a>。平台类目、搜索指标用于发现机会，目标地区真实访客和首单才用于估算订单。首页推荐与外部资料不参与 O1 评分。</p>
+    <p>配套工具接受自有店铺后台或人工录入记录。抖音、希音、亚马逊、小红书、淘宝和京东按渠道和地区单独分析。商品页访客、支付首单、回访买家确认使用和内容互动分别记录。真实使用情况只代表回访样本。</p>
+    <p>商家可指定每个渠道 30 天的支付首单目标。给定未来同类访客量，用样本首单转化率估算订单数，并把 95% Wilson 转化区间换算成订单范围。该范围只反映样本的不确定性。季节、定价、投放和流量变化仍需复测。实测数据保存在商家自行导出的本地记录里。</p>
+    <table>
+      <thead><tr><th>渠道模拟</th><th>2,000 位访客情景</th><th>下一步</th></tr></thead>
+      <tbody>
+        <tr><td>抖音 V2</td><td>约 92 单（69–122）</td><td>转化从 2.0% 到 4.6%，继续小单复验</td></tr>
+        <tr><td>希音</td><td>约 50 单</td><td>核对尺寸、到手价、退货和补货</td></tr>
+        <tr><td>亚马逊</td><td>约 80 单</td><td>回访 13 人只有 4 人确认使用，优先查产品使用障碍</td></tr>
+        <tr><td>小红书</td><td>无转化估算</td><td>4,200 次互动作为内容信号，先补商品访问与首单</td></tr>
+        <tr><td>淘宝</td><td>约 80 单</td><td>每单贡献为 −3 元，先调整成本再考虑放量</td></tr>
+        <tr><td>京东</td><td>样本点估计 0 单</td><td>260 位访客零首单，先排查流量、价格与商品页</td></tr>
+      </tbody>
+    </table>
+    <p>表中为虚构的同款商品多渠道试卖数据。版本对照以相同渠道、地区及可比较的试验条件为前提。工具提供按渠道改进的验证动作，平台渠道使用量和竞品数据由商家提供。该实战模块的输入不进入 O1 主赛题训练、评分或提交 CSV。</p>
+  </section>
+</main></body></html>
